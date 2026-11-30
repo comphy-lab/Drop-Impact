@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>src-local/params.h | Drop Impact Simulations</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -255,7 +255,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -263,21 +263,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -304,11 +304,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -329,7 +329,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -420,471 +421,425 @@ window.baseDomain = "https://comphy-lab.org/Drop-Impact";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">src-local/params.h</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Drop-Impact/raw/main/src-local/params.h" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
+                
                 <h1 id="params.h">params.h</h1>
-                <p>Parameter management for drop impact simulations.</p>
-                <p>Defines the configuration structure plus helpers to
-                parse, validate, scale, and print parameters.</p>
-                <h2 id="author">Author</h2>
-                <p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy
-                Lab, Durham University</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifndef PARAMS_H</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define PARAMS_H</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Minimal includes needed for this header</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Most standard library functions are available through Basilisk includes</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;ctype.h&gt;</span><span class="pp">      </span><span class="co">// For isspace()</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;sys/stat.h&gt;</span><span class="pp">   </span><span class="co">// For mkdir()</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;errno.h&gt;</span><span class="pp">      </span><span class="co">// For errno</span></span></code></pre></div></div>
-                <h2 id="simulationparams">SimulationParams</h2>
-                <p>Consolidates all simulation parameters in one
-                structure for: - Easy parameter passing - Configuration
-                file I/O - Parameter validation - Self-documenting
-                code</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> SimulationParams <span class="op">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Case identification</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> CaseNo<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Case number for folder naming (4-digit:
-                1000-9999)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Physical parameters (dimensionless numbers)</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> We<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Weber number: ρU²R/σ (inertia vs surface
-                tension)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> Ohd<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Ohnesorge number (drop): μ/√(ρσR)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> Ohs<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Ohnesorge number (surrounding fluid)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> rho_ratio<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Density ratio: ρ_surrounding/ρ_drop</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Geometry parameters</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> Ldomain<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Domain size in drop radii</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> drop_x<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Initial drop center x-position (radii)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> drop_y<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Initial drop center y-position (radii)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> drop_radius<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Drop radius (normalized, typically 1.0)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> impact_velocity<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Initial impact velocity (negative =
-                downward)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Numerical parameters (mesh adaptation)</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> MAXlevel<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Maximum refinement level (2^MAXlevel cells)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> MINlevel<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Minimum refinement level</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> init_grid_level<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Initial grid level: 2^init_grid_level</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> fErr<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; VOF error tolerance for adaptation</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> KErr<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Curvature error tolerance</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> VelErr<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Velocity error tolerance</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Time control</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> tmax<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Maximum simulation time</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> tsnap<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Snapshot interval for dump files</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Output configuration</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> output_dir<span class="op">[</span><span class="dv">256</span><span class="op">];</span></span></code></pre></div></div>
-                <p>&lt; Output directory path</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> log_interval<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Write statistics every N iterations</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Outflow boundary control</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> outflow_x_max<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Unrefine if x &gt; this value (in drop
-                radii)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> outflow_y_max<span class="op">;</span></span></code></pre></div></div>
-                <p>&lt; Unrefine if y &gt; this value (in drop
-                radii)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div></div>
-                <h3 id="set_default_params">set_default_params()</h3>
-                <p>Populate the parameter structure with default values
-                representative of a water drop impacting a solid surface
-                in air.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">void</span> set_default_params<span class="op">(</span><span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Case identification</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>CaseNo <span class="op">=</span> <span class="dv">1000</span><span class="op">;</span>  <span class="co">// Default case number</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Physical parameters (water-air system)</span></span>
-<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>We <span class="op">=</span> <span class="fl">10.0</span><span class="op">;</span></span>
-<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>Ohd <span class="op">=</span> <span class="fl">5.0e-3</span><span class="op">;</span></span>
-<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>Ohs <span class="op">=</span> <span class="fl">1.0e-5</span><span class="op">;</span></span>
-<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>rho_ratio <span class="op">=</span> <span class="fl">1.0e-3</span><span class="op">;</span>  <span class="co">// Air/water density ratio</span></span>
-<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Geometry</span></span>
-<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>Ldomain <span class="op">=</span> <span class="fl">8.0</span><span class="op">;</span></span>
-<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>drop_x <span class="op">=</span> <span class="fl">1.5</span><span class="op">;</span></span>
-<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>drop_y <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>drop_radius <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>impact_velocity <span class="op">=</span> <span class="op">-</span><span class="fl">1.0</span><span class="op">;</span>  <span class="co">// Unit velocity downward</span></span>
-<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Numerical parameters</span></span>
-<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>MAXlevel <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
-<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>MINlevel <span class="op">=</span> <span class="dv">4</span><span class="op">;</span></span>
-<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>init_grid_level <span class="op">=</span> <span class="dv">6</span><span class="op">;</span></span>
-<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>fErr <span class="op">=</span> <span class="fl">1.0e-3</span><span class="op">;</span></span>
-<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>KErr <span class="op">=</span> <span class="fl">1.0e-6</span><span class="op">;</span></span>
-<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>VelErr <span class="op">=</span> <span class="fl">1.0e-2</span><span class="op">;</span></span>
-<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Time control</span></span>
-<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>tmax <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
-<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>tsnap <span class="op">=</span> <span class="fl">0.01</span><span class="op">;</span></span>
-<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Output</span></span>
-<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1"></a>    strcpy<span class="op">(</span>p<span class="op">-&gt;</span>output_dir<span class="op">,</span> <span class="st">&quot;results&quot;</span><span class="op">);</span></span>
-<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>log_interval <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Outflow boundaries</span></span>
-<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>outflow_x_max <span class="op">=</span> <span class="fl">11.0</span><span class="op">;</span></span>
-<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>outflow_y_max <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
-<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="parse_params_from_file">parse_params_from_file()</h3>
-                <p>Parse parameters from a key=value configuration
-                file.</p>
-                <h4 id="parameters">Parameters</h4>
-                <ul>
-                <li><code>filename</code>: path to parameter file</li>
-                <li><code>p</code>: parameter structure to populate</li>
-                </ul>
-                <h4 id="returns">Returns</h4>
-                <ul>
-                <li><code>0</code> on success</li>
-                <li><code>-1</code> on error</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> parse_params_from_file<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>filename<span class="op">,</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">FILE</span> <span class="op">*</span>fp <span class="op">=</span> fopen<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;r&quot;</span><span class="op">);</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>fp<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Cannot open parameter file: %s</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> filename<span class="op">);</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Start with defaults</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>    set_default_params<span class="op">(</span>p<span class="op">);</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> line<span class="op">[</span><span class="dv">512</span><span class="op">];</span></span>
-<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> line_num <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>fgets<span class="op">(</span>line<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>line<span class="op">),</span> fp<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>        line_num<span class="op">++;</span></span>
-<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Skip comments and empty lines</span></span>
-<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>hash <span class="op">=</span> strchr<span class="op">(</span>line<span class="op">,</span> <span class="ch">&#39;#&#39;</span><span class="op">);</span></span>
-<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>hash<span class="op">)</span> <span class="op">*</span>hash <span class="op">=</span> <span class="ch">&#39;\0&#39;</span><span class="op">;</span></span>
-<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Trim whitespace</span></span>
-<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>start <span class="op">=</span> line<span class="op">;</span></span>
-<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(*</span>start <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>start<span class="op">))</span> start<span class="op">++;</span></span>
-<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(*</span>start <span class="op">==</span> <span class="ch">&#39;\0&#39;</span><span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
-<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Parse key=value</span></span>
-<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>eq <span class="op">=</span> strchr<span class="op">(</span>start<span class="op">,</span> <span class="ch">&#39;=&#39;</span><span class="op">);</span></span>
-<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span>eq<span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
-<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>        <span class="op">*</span>eq <span class="op">=</span> <span class="ch">&#39;\0&#39;</span><span class="op">;</span></span>
-<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>key <span class="op">=</span> start<span class="op">;</span></span>
-<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>value <span class="op">=</span> eq <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Trim trailing whitespace from key</span></span>
-<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1"></a>        <span class="dt">char</span> <span class="op">*</span>end <span class="op">=</span> key <span class="op">+</span> strlen<span class="op">(</span>key<span class="op">)</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>end <span class="op">&gt;</span> key <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>end<span class="op">))</span> <span class="op">*</span>end<span class="op">--</span> <span class="op">=</span> <span class="ch">&#39;\0&#39;</span><span class="op">;</span></span>
-<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Trim whitespace from value</span></span>
-<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(*</span>value <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>value<span class="op">))</span> value<span class="op">++;</span></span>
-<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1"></a>        end <span class="op">=</span> value <span class="op">+</span> strlen<span class="op">(</span>value<span class="op">)</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1"></a>        <span class="cf">while</span> <span class="op">(</span>end <span class="op">&gt;</span> value <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>end<span class="op">))</span> <span class="op">*</span>end<span class="op">--</span> <span class="op">=</span> <span class="ch">&#39;\0&#39;</span><span class="op">;</span></span>
-<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Parse based on key</span></span>
-<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;CaseNo&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>CaseNo <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;We&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>We <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-46"><a href="#cb26-46" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;Ohd&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>Ohd <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-47"><a href="#cb26-47" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;Ohs&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>Ohs <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-48"><a href="#cb26-48" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;rho_ratio&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>rho_ratio <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-49"><a href="#cb26-49" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;Ldomain&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>Ldomain <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-50"><a href="#cb26-50" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;drop_x&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_x <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-51"><a href="#cb26-51" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;drop_y&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_y <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-52"><a href="#cb26-52" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;drop_radius&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_radius <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-53"><a href="#cb26-53" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;impact_velocity&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>impact_velocity <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-54"><a href="#cb26-54" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;MAXlevel&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>MAXlevel <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-55"><a href="#cb26-55" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;MINlevel&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>MINlevel <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-56"><a href="#cb26-56" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;init_grid_level&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>init_grid_level <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-57"><a href="#cb26-57" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;fErr&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>fErr <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-58"><a href="#cb26-58" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;KErr&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>KErr <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-59"><a href="#cb26-59" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;VelErr&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>VelErr <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-60"><a href="#cb26-60" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;tmax&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>tmax <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-61"><a href="#cb26-61" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;tsnap&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>tsnap <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-62"><a href="#cb26-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;output_dir&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> strncpy<span class="op">(</span>p<span class="op">-&gt;</span>output_dir<span class="op">,</span> value<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>p<span class="op">-&gt;</span>output_dir<span class="op">)-</span><span class="dv">1</span><span class="op">);</span></span>
-<span id="cb26-63"><a href="#cb26-63" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;log_interval&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>log_interval <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-64"><a href="#cb26-64" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;outflow_x_max&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>outflow_x_max <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-65"><a href="#cb26-65" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">&quot;outflow_y_max&quot;</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>outflow_y_max <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
-<span id="cb26-66"><a href="#cb26-66" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb26-67"><a href="#cb26-67" aria-hidden="true" tabindex="-1"></a>            fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;WARNING: Unknown parameter &#39;%s&#39; at line %d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> key<span class="op">,</span> line_num<span class="op">);</span></span>
-<span id="cb26-68"><a href="#cb26-68" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb26-69"><a href="#cb26-69" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb26-70"><a href="#cb26-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-71"><a href="#cb26-71" aria-hidden="true" tabindex="-1"></a>    fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb26-72"><a href="#cb26-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb26-73"><a href="#cb26-73" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="parse_params_from_cli">parse_params_from_cli()</h3>
-                <p>Parse parameters from legacy CLI arguments.</p>
-                <h4 id="parameters-1">Parameters</h4>
-                <ul>
-                <li><code>argc</code>: argument count</li>
-                <li><code>argv</code>: argument values</li>
-                <li><code>p</code>: parameter structure to populate</li>
-                </ul>
-                <h4 id="returns-1">Returns</h4>
-                <ul>
-                <li><code>0</code> on success</li>
-                <li><code>-1</code> on error</li>
-                </ul>
-                <p>Legacy format:
-                <code>MAXlevel tmax We Ohd Ohs Ldomain [drop_x] [drop_y] [impact_vel]</code></p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> parse_params_from_cli<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">**</span>argv<span class="op">,</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Start with defaults</span></span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    set_default_params<span class="op">(</span>p<span class="op">);</span></span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&lt;</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Insufficient command line arguments</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Required: &lt;MAXlevel&gt; &lt;tmax&gt; &lt;We&gt; &lt;Ohd&gt; &lt;Ohs&gt; &lt;Ldomain&gt;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Optional: [drop_x] [drop_y] [impact_velocity]</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Required parameters</span></span>
-<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>MAXlevel <span class="op">=</span> atoi<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>tmax <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">2</span><span class="op">]);</span></span>
-<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>We <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
-<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>Ohd <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">4</span><span class="op">]);</span></span>
-<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>Ohs <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
-<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>Ldomain <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
-<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Optional parameters</span></span>
-<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">7</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_x <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">7</span><span class="op">]);</span></span>
-<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">8</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_y <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">8</span><span class="op">]);</span></span>
-<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">9</span><span class="op">)</span> p<span class="op">-&gt;</span>impact_velocity <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">9</span><span class="op">]);</span></span>
-<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3 id="validate_params">validate_params()</h3>
-                <p>Check physical constraints and consistency.</p>
-                <h4 id="parameters-2">Parameters</h4>
-                <ul>
-                <li><code>p</code>: parameter structure</li>
-                </ul>
-                <h4 id="returns-2">Returns</h4>
-                <ul>
-                <li><code>1</code> if valid</li>
-                <li><code>0</code> if invalid</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> validate_params<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> valid <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Case number must be in valid range</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>CaseNo <span class="op">&lt;</span> <span class="dv">1000</span> <span class="op">||</span> p<span class="op">-&gt;</span>CaseNo <span class="op">&gt;</span> <span class="dv">9999</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: CaseNo must be 4-digit (1000-9999), got %d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>CaseNo<span class="op">);</span></span>
-<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Physical parameters must be positive</span></span>
-<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>We <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Weber number must be positive (We = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>We<span class="op">);</span></span>
-<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>Ohd <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Ohnesorge (drop) must be positive (Ohd = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohd<span class="op">);</span></span>
-<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>Ohs <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Ohnesorge (surrounding) must be positive (Ohs = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohs<span class="op">);</span></span>
-<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>rho_ratio <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Density ratio must be positive (rho_ratio = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>rho_ratio<span class="op">);</span></span>
-<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Geometry constraints</span></span>
-<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>Ldomain <span class="op">&lt;=</span> <span class="fl">2.0</span> <span class="op">*</span> p<span class="op">-&gt;</span>drop_radius<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Domain too small (Ldomain = %g, need &gt; 2*drop_radius)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>Ldomain<span class="op">);</span></span>
-<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>drop_radius <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Drop radius must be positive (drop_radius = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>drop_radius<span class="op">);</span></span>
-<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Numerical parameters</span></span>
-<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>MAXlevel <span class="op">&lt;</span> p<span class="op">-&gt;</span>MINlevel<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: MAXlevel (%d) must be &gt;= MINlevel (%d)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>MAXlevel<span class="op">,</span> p<span class="op">-&gt;</span>MINlevel<span class="op">);</span></span>
-<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>MAXlevel <span class="op">&gt;</span> <span class="dv">15</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;WARNING: Very high MAXlevel (%d) may cause memory issues</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>MAXlevel<span class="op">);</span></span>
-<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>MINlevel <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: MINlevel (%d) must be &gt;=</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>MINlevel<span class="op">);</span></span>
-<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Error tolerances</span></span>
-<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>fErr <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> p<span class="op">-&gt;</span>KErr <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> p<span class="op">-&gt;</span>VelErr <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-53"><a href="#cb28-53" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Error tolerances must be positive</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb28-54"><a href="#cb28-54" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-55"><a href="#cb28-55" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-56"><a href="#cb28-56" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-57"><a href="#cb28-57" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Time parameters</span></span>
-<span id="cb28-58"><a href="#cb28-58" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>tmax <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-59"><a href="#cb28-59" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: tmax must be positive (tmax = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
-<span id="cb28-60"><a href="#cb28-60" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-61"><a href="#cb28-61" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-62"><a href="#cb28-62" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>tsnap <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> p<span class="op">-&gt;</span>tsnap <span class="op">&gt;</span> p<span class="op">-&gt;</span>tmax<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb28-63"><a href="#cb28-63" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Invalid tsnap (tsnap = %g, tmax = %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>tsnap<span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
-<span id="cb28-64"><a href="#cb28-64" aria-hidden="true" tabindex="-1"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb28-65"><a href="#cb28-65" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb28-66"><a href="#cb28-66" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb28-67"><a href="#cb28-67" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> valid<span class="op">;</span></span>
-<span id="cb28-68"><a href="#cb28-68" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="apply_physics_scaling">apply_physics_scaling()</h3>
-                <p>Scale <code>tmax</code> by <code>sqrt(We)</code> to
-                convert from convective time units to the simulation
-                time units.</p>
-                <p>Physical basis: the convective timescale is
-                <code>tau_c = R/U</code>, which corresponds to
-                <code>sqrt(We)</code> in the normalized units used
-                here.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">void</span> apply_physics_scaling<span class="op">(</span><span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">double</span> tmax_input <span class="op">=</span> p<span class="op">-&gt;</span>tmax<span class="op">;</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>    p<span class="op">-&gt;</span>tmax <span class="op">=</span> tmax_input <span class="op">*</span> sqrt<span class="op">(</span>p<span class="op">-&gt;</span>We<span class="op">);</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;INFO: tmax scaled: %.4g * sqrt(We=%.3g) = %.4g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>            tmax_input<span class="op">,</span> p<span class="op">-&gt;</span>We<span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3 id="print_params">print_params()</h3>
-                <p>Print a formatted parameter summary for logging and
-                verification.</p>
-                <h4 id="parameters-3">Parameters</h4>
-                <ul>
-                <li><code>p</code>: parameter structure</li>
-                <li><code>fp</code>: file pointer for output (stderr or
-                log file)</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">void</span> print_params<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">,</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;========================================</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Drop Impact Simulation Configuration</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;========================================</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Case Identification:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Case Number:              %04d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>CaseNo<span class="op">);</span></span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Physical Parameters:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Weber number (We):        %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>We<span class="op">);</span></span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Ohnesorge (drop):         %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohd<span class="op">);</span></span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Ohnesorge (surround):     %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohs<span class="op">);</span></span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Density ratio:            %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>rho_ratio<span class="op">);</span></span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Reynolds (drop):          %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> sqrt<span class="op">(</span>p<span class="op">-&gt;</span>We<span class="op">)</span> <span class="op">/</span> p<span class="op">-&gt;</span>Ohd<span class="op">);</span></span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Geometry:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Domain size (Ldomain):    %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>Ldomain<span class="op">);</span></span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Drop position (x, y):     (%g, %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>drop_x<span class="op">,</span> p<span class="op">-&gt;</span>drop_y<span class="op">);</span></span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Drop radius:              %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>drop_radius<span class="op">);</span></span>
-<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Impact velocity:          %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>impact_velocity<span class="op">);</span></span>
-<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Numerical Settings:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Grid levels (min/max):    %d / %d</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>MINlevel<span class="op">,</span> p<span class="op">-&gt;</span>MAXlevel<span class="op">);</span></span>
-<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Initial grid level:       %d (2^%d = %d cells)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>            p<span class="op">-&gt;</span>init_grid_level<span class="op">,</span> p<span class="op">-&gt;</span>init_grid_level<span class="op">,</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> p<span class="op">-&gt;</span>init_grid_level<span class="op">);</span></span>
-<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Error tolerances:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;    VOF (fErr):             %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>fErr<span class="op">);</span></span>
-<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;    Curvature (KErr):       %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>KErr<span class="op">);</span></span>
-<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;    Velocity (VelErr):      %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>VelErr<span class="op">);</span></span>
-<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Time Control:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Maximum time (tmax):      %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
-<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Snapshot interval:        %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>tsnap<span class="op">);</span></span>
-<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Output:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-37"><a href="#cb30-37" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Output directory:         %s</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>output_dir<span class="op">);</span></span>
-<span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;  Log interval:             %d iterations</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> p<span class="op">-&gt;</span>log_interval<span class="op">);</span></span>
-<span id="cb30-39"><a href="#cb30-39" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-40"><a href="#cb30-40" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;========================================</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb30-42"><a href="#cb30-42" aria-hidden="true" tabindex="-1"></a>    fflush<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb30-43"><a href="#cb30-43" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="create_output_directory">create_output_directory()</h3>
-                <p>Create an output directory if it does not exist.</p>
-                <h4 id="parameters-4">Parameters</h4>
-                <ul>
-                <li><code>dirname</code>: directory path</li>
-                </ul>
-                <h4 id="returns-3">Returns</h4>
-                <ul>
-                <li><code>0</code> on success</li>
-                <li><code>-1</code> on error</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> create_output_directory<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>dirname<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">struct</span> stat st <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>stat<span class="op">(</span>dirname<span class="op">,</span> <span class="op">&amp;</span>st<span class="op">)</span> <span class="op">==</span> <span class="op">-</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>mkdir<span class="op">(</span>dirname<span class="op">,</span> <span class="bn">0755</span><span class="op">)</span> <span class="op">==</span> <span class="op">-</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>            fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;WARNING: Could not create directory &#39;%s&#39;: %s</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>                    dirname<span class="op">,</span> strerror<span class="op">(</span>errno<span class="op">));</span></span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Created output directory: %s</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> dirname<span class="op">);</span></span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
-<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif </span><span class="co">// PARAMS_H</span></span></code></pre></div></div>
+<p>Parameter management for drop impact simulations.</p>
+<p>Defines the configuration structure plus helpers to parse, validate,
+scale, and print parameters.</p>
+<h2 id="author">Author</h2>
+<p>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org) CoMPhy Lab, Durham
+University</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#ifndef PARAMS_H</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define PARAMS_H</span><span class="dv">15</span><span class="pp"></span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Minimal includes needed for this header</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Most standard library functions are available through Basilisk includes</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">&lt;ctype.h&gt;</span><span class="pp">      </span><span class="co">// For isspace()</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">&lt;sys/stat.h&gt;</span><span class="pp">   </span><span class="co">// For mkdir()</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><span class="im">&lt;errno.h&gt;</span><span class="pp">      </span><span class="co">// For errno</span></span></code></pre></div></div>
+<h2 id="simulationparams">SimulationParams</h2>
+<p>Consolidates all simulation parameters in one structure for: - Easy
+parameter passing - Configuration file I/O - Parameter validation -
+Self-documenting code</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">struct</span> SimulationParams <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Case identification</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> CaseNo<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Case number for folder naming (4-digit: 1000-9999)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Physical parameters (dimensionless numbers)</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> We<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Weber number: ρU²R/σ (inertia vs surface tension)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> Ohd<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Ohnesorge number (drop): μ/√(ρσR)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> Ohs<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Ohnesorge number (surrounding fluid)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> rho_ratio<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Density ratio: ρ_surrounding/ρ_drop</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Geometry parameters</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> Ldomain<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Domain size in drop radii</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> drop_x<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Initial drop center x-position (radii)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> drop_y<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Initial drop center y-position (radii)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> drop_radius<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Drop radius (normalized, typically 1.0)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> impact_velocity<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Initial impact velocity (negative = downward)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Numerical parameters (mesh adaptation)</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> MAXlevel<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Maximum refinement level (2^MAXlevel cells)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> MINlevel<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Minimum refinement level</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> init_grid_level<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Initial grid level: 2^init_grid_level</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> fErr<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; VOF error tolerance for adaptation</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> KErr<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Curvature error tolerance</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> VelErr<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Velocity error tolerance</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Time control</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> tmax<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Maximum simulation time</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> tsnap<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Snapshot interval for dump files</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Output configuration</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">char</span> output_dir<span class="op">[</span><span class="dv">256</span><span class="op">];</span></span></code></pre></div></div>
+<p>&lt; Output directory path</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> log_interval<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Write statistics every N iterations</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Outflow boundary control</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> outflow_x_max<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Unrefine if x &gt; this value (in drop radii)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> outflow_y_max<span class="op">;</span></span></code></pre></div></div>
+<p>&lt; Unrefine if y &gt; this value (in drop radii)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">};</span></span></code></pre></div></div>
+<h3 id="set_default_params">set_default_params()</h3>
+<p>Populate the parameter structure with default values representative
+of a water drop impacting a solid surface in air.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">void</span> set_default_params<span class="op">(</span><span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Case identification</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>CaseNo <span class="op">=</span> <span class="dv">1000</span><span class="op">;</span>  <span class="co">// Default case number</span></span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Physical parameters (water-air system)</span></span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>We <span class="op">=</span> <span class="fl">10.0</span><span class="op">;</span></span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>Ohd <span class="op">=</span> <span class="fl">5.0e-3</span><span class="op">;</span></span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>Ohs <span class="op">=</span> <span class="fl">1.0e-5</span><span class="op">;</span></span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>rho_ratio <span class="op">=</span> <span class="fl">1.0e-3</span><span class="op">;</span>  <span class="co">// Air/water density ratio</span></span>
+<span id="cb25-10"><a href="#cb25-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb25-11"><a href="#cb25-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Geometry</span></span>
+<span id="cb25-12"><a href="#cb25-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>Ldomain <span class="op">=</span> <span class="fl">8.0</span><span class="op">;</span></span>
+<span id="cb25-13"><a href="#cb25-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>drop_x <span class="op">=</span> <span class="fl">1.5</span><span class="op">;</span></span>
+<span id="cb25-14"><a href="#cb25-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>drop_y <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>drop_radius <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>impact_velocity <span class="op">=</span> <span class="op">-</span><span class="fl">1.0</span><span class="op">;</span>  <span class="co">// Unit velocity downward</span></span>
+<span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Numerical parameters</span></span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>MAXlevel <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>MINlevel <span class="op">=</span> <span class="dv">4</span><span class="op">;</span></span>
+<span id="cb25-21"><a href="#cb25-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>init_grid_level <span class="op">=</span> <span class="dv">6</span><span class="op">;</span></span>
+<span id="cb25-22"><a href="#cb25-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>fErr <span class="op">=</span> <span class="fl">1.0e-3</span><span class="op">;</span></span>
+<span id="cb25-23"><a href="#cb25-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>KErr <span class="op">=</span> <span class="fl">1.0e-6</span><span class="op">;</span></span>
+<span id="cb25-24"><a href="#cb25-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>VelErr <span class="op">=</span> <span class="fl">1.0e-2</span><span class="op">;</span></span>
+<span id="cb25-25"><a href="#cb25-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb25-26"><a href="#cb25-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Time control</span></span>
+<span id="cb25-27"><a href="#cb25-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>tmax <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
+<span id="cb25-28"><a href="#cb25-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>tsnap <span class="op">=</span> <span class="fl">0.01</span><span class="op">;</span></span>
+<span id="cb25-29"><a href="#cb25-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb25-30"><a href="#cb25-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Output</span></span>
+<span id="cb25-31"><a href="#cb25-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    strcpy<span class="op">(</span>p<span class="op">-&gt;</span>output_dir<span class="op">,</span> <span class="st">"results"</span><span class="op">);</span></span>
+<span id="cb25-32"><a href="#cb25-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>log_interval <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb25-33"><a href="#cb25-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb25-34"><a href="#cb25-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Outflow boundaries</span></span>
+<span id="cb25-35"><a href="#cb25-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>outflow_x_max <span class="op">=</span> <span class="fl">11.0</span><span class="op">;</span></span>
+<span id="cb25-36"><a href="#cb25-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>outflow_y_max <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
+<span id="cb25-37"><a href="#cb25-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="parse_params_from_file">parse_params_from_file()</h3>
+<p>Parse parameters from a key=value configuration file.</p>
+<h4 id="parameters">Parameters</h4>
+<ul>
+<li><code>filename</code>: path to parameter file</li>
+<li><code>p</code>: parameter structure to populate</li>
+</ul>
+<h4 id="returns">Returns</h4>
+<ul>
+<li><code>0</code> on success</li>
+<li><code>-1</code> on error</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> parse_params_from_file<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>filename<span class="op">,</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">FILE</span> <span class="op">*</span>fp <span class="op">=</span> fopen<span class="op">(</span>filename<span class="op">,</span> <span class="st">"r"</span><span class="op">);</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(!</span>fp<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Cannot open parameter file: </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> filename<span class="op">);</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Start with defaults</span></span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    set_default_params<span class="op">(</span>p<span class="op">);</span></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">char</span> line<span class="op">[</span><span class="dv">512</span><span class="op">];</span></span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> line_num <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">while</span> <span class="op">(</span>fgets<span class="op">(</span>line<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>line<span class="op">),</span> fp<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        line_num<span class="op">++;</span></span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Skip comments and empty lines</span></span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">char</span> <span class="op">*</span>hash <span class="op">=</span> strchr<span class="op">(</span>line<span class="op">,</span> <span class="ch">'#'</span><span class="op">);</span></span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(</span>hash<span class="op">)</span> <span class="op">*</span>hash <span class="op">=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Trim whitespace</span></span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">char</span> <span class="op">*</span>start <span class="op">=</span> line<span class="op">;</span></span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">while</span> <span class="op">(*</span>start <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>start<span class="op">))</span> start<span class="op">++;</span></span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(*</span>start <span class="op">==</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Parse key=value</span></span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">char</span> <span class="op">*</span>eq <span class="op">=</span> strchr<span class="op">(</span>start<span class="op">,</span> <span class="ch">'='</span><span class="op">);</span></span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(!</span>eq<span class="op">)</span> <span class="cf">continue</span><span class="op">;</span></span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">*</span>eq <span class="op">=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">char</span> <span class="op">*</span>key <span class="op">=</span> start<span class="op">;</span></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">char</span> <span class="op">*</span>value <span class="op">=</span> eq <span class="op">+</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Trim trailing whitespace from key</span></span>
+<span id="cb26-35"><a href="#cb26-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">char</span> <span class="op">*</span>end <span class="op">=</span> key <span class="op">+</span> strlen<span class="op">(</span>key<span class="op">)</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb26-36"><a href="#cb26-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">while</span> <span class="op">(</span>end <span class="op">&gt;</span> key <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>end<span class="op">))</span> <span class="op">*</span>end<span class="op">--</span> <span class="op">=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span></span>
+<span id="cb26-37"><a href="#cb26-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-38"><a href="#cb26-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Trim whitespace from value</span></span>
+<span id="cb26-39"><a href="#cb26-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">while</span> <span class="op">(*</span>value <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>value<span class="op">))</span> value<span class="op">++;</span></span>
+<span id="cb26-40"><a href="#cb26-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        end <span class="op">=</span> value <span class="op">+</span> strlen<span class="op">(</span>value<span class="op">)</span> <span class="op">-</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb26-41"><a href="#cb26-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">while</span> <span class="op">(</span>end <span class="op">&gt;</span> value <span class="op">&amp;&amp;</span> isspace<span class="op">(*</span>end<span class="op">))</span> <span class="op">*</span>end<span class="op">--</span> <span class="op">=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span><span class="op">;</span></span>
+<span id="cb26-42"><a href="#cb26-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-43"><a href="#cb26-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Parse based on key</span></span>
+<span id="cb26-44"><a href="#cb26-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"CaseNo"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>CaseNo <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-45"><a href="#cb26-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"We"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>We <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-46"><a href="#cb26-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"Ohd"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>Ohd <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-47"><a href="#cb26-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"Ohs"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>Ohs <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-48"><a href="#cb26-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"rho_ratio"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>rho_ratio <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-49"><a href="#cb26-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"Ldomain"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>Ldomain <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-50"><a href="#cb26-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"drop_x"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_x <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-51"><a href="#cb26-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"drop_y"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_y <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-52"><a href="#cb26-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"drop_radius"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_radius <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-53"><a href="#cb26-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"impact_velocity"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>impact_velocity <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-54"><a href="#cb26-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"MAXlevel"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>MAXlevel <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-55"><a href="#cb26-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"MINlevel"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>MINlevel <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-56"><a href="#cb26-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"init_grid_level"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>init_grid_level <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-57"><a href="#cb26-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"fErr"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>fErr <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-58"><a href="#cb26-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"KErr"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>KErr <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-59"><a href="#cb26-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"VelErr"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>VelErr <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-60"><a href="#cb26-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"tmax"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>tmax <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-61"><a href="#cb26-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"tsnap"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>tsnap <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-62"><a href="#cb26-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"output_dir"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> strncpy<span class="op">(</span>p<span class="op">-&gt;</span>output_dir<span class="op">,</span> value<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>p<span class="op">-&gt;</span>output_dir<span class="op">)-</span><span class="dv">1</span><span class="op">);</span></span>
+<span id="cb26-63"><a href="#cb26-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"log_interval"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>log_interval <span class="op">=</span> atoi<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-64"><a href="#cb26-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"outflow_x_max"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>outflow_x_max <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-65"><a href="#cb26-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>strcmp<span class="op">(</span>key<span class="op">,</span> <span class="st">"outflow_y_max"</span><span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> p<span class="op">-&gt;</span>outflow_y_max <span class="op">=</span> atof<span class="op">(</span>value<span class="op">);</span></span>
+<span id="cb26-66"><a href="#cb26-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb26-67"><a href="#cb26-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"WARNING: Unknown parameter '</span><span class="sc">%s</span><span class="st">' at line </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> key<span class="op">,</span> line_num<span class="op">);</span></span>
+<span id="cb26-68"><a href="#cb26-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb26-69"><a href="#cb26-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb26-70"><a href="#cb26-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb26-71"><a href="#cb26-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fclose<span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb26-72"><a href="#cb26-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb26-73"><a href="#cb26-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="parse_params_from_cli">parse_params_from_cli()</h3>
+<p>Parse parameters from legacy CLI arguments.</p>
+<h4 id="parameters-1">Parameters</h4>
+<ul>
+<li><code>argc</code>: argument count</li>
+<li><code>argv</code>: argument values</li>
+<li><code>p</code>: parameter structure to populate</li>
+</ul>
+<h4 id="returns-1">Returns</h4>
+<ul>
+<li><code>0</code> on success</li>
+<li><code>-1</code> on error</li>
+</ul>
+<p>Legacy format:
+<code>MAXlevel tmax We Ohd Ohs Ldomain [drop_x] [drop_y] [impact_vel]</code></p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> parse_params_from_cli<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">**</span>argv<span class="op">,</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Start with defaults</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    set_default_params<span class="op">(</span>p<span class="op">);</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&lt;</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Insufficient command line arguments</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Required: &lt;MAXlevel&gt; &lt;tmax&gt; &lt;We&gt; &lt;Ohd&gt; &lt;Ohs&gt; &lt;Ldomain&gt;</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Optional: [drop_x] [drop_y] [impact_velocity]</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Required parameters</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>MAXlevel <span class="op">=</span> atoi<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>tmax <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">2</span><span class="op">]);</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>We <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
+<span id="cb27-16"><a href="#cb27-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>Ohd <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">4</span><span class="op">]);</span></span>
+<span id="cb27-17"><a href="#cb27-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>Ohs <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
+<span id="cb27-18"><a href="#cb27-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>Ldomain <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
+<span id="cb27-19"><a href="#cb27-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb27-20"><a href="#cb27-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Optional parameters</span></span>
+<span id="cb27-21"><a href="#cb27-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">7</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_x <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">7</span><span class="op">]);</span></span>
+<span id="cb27-22"><a href="#cb27-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">8</span><span class="op">)</span> p<span class="op">-&gt;</span>drop_y <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">8</span><span class="op">]);</span></span>
+<span id="cb27-23"><a href="#cb27-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;</span> <span class="dv">9</span><span class="op">)</span> p<span class="op">-&gt;</span>impact_velocity <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">9</span><span class="op">]);</span></span>
+<span id="cb27-24"><a href="#cb27-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb27-25"><a href="#cb27-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb27-26"><a href="#cb27-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="validate_params">validate_params()</h3>
+<p>Check physical constraints and consistency.</p>
+<h4 id="parameters-2">Parameters</h4>
+<ul>
+<li><code>p</code>: parameter structure</li>
+</ul>
+<h4 id="returns-2">Returns</h4>
+<ul>
+<li><code>1</code> if valid</li>
+<li><code>0</code> if invalid</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> validate_params<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">int</span> valid <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Case number must be in valid range</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>CaseNo <span class="op">&lt;</span> <span class="dv">1000</span> <span class="op">||</span> p<span class="op">-&gt;</span>CaseNo <span class="op">&gt;</span> <span class="dv">9999</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: CaseNo must be 4-digit (1000-9999), got </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>CaseNo<span class="op">);</span></span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Physical parameters must be positive</span></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>We <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Weber number must be positive (We = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>We<span class="op">);</span></span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>Ohd <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Ohnesorge (drop) must be positive (Ohd = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohd<span class="op">);</span></span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>Ohs <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Ohnesorge (surrounding) must be positive (Ohs = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohs<span class="op">);</span></span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>rho_ratio <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Density ratio must be positive (rho_ratio = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>rho_ratio<span class="op">);</span></span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Geometry constraints</span></span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>Ldomain <span class="op">&lt;=</span> <span class="fl">2.0</span> <span class="op">*</span> p<span class="op">-&gt;</span>drop_radius<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Domain too small (Ldomain = </span><span class="sc">%g</span><span class="st">, need &gt; 2*drop_radius)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>Ldomain<span class="op">);</span></span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>drop_radius <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Drop radius must be positive (drop_radius = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>drop_radius<span class="op">);</span></span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Numerical parameters</span></span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>MAXlevel <span class="op">&lt;</span> p<span class="op">-&gt;</span>MINlevel<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: MAXlevel (</span><span class="sc">%d</span><span class="st">) must be &gt;= MINlevel (</span><span class="sc">%d</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>MAXlevel<span class="op">,</span> p<span class="op">-&gt;</span>MINlevel<span class="op">);</span></span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>MAXlevel <span class="op">&gt;</span> <span class="dv">15</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"WARNING: Very high MAXlevel (</span><span class="sc">%d</span><span class="st">) may cause memory issues</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>MAXlevel<span class="op">);</span></span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>MINlevel <span class="op">&lt;</span> <span class="dv">2</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: MINlevel (</span><span class="sc">%d</span><span class="st">) must be &gt;=</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>MINlevel<span class="op">);</span></span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-51"><a href="#cb28-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Error tolerances</span></span>
+<span id="cb28-52"><a href="#cb28-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>fErr <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> p<span class="op">-&gt;</span>KErr <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> p<span class="op">-&gt;</span>VelErr <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-53"><a href="#cb28-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Error tolerances must be positive</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb28-54"><a href="#cb28-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-55"><a href="#cb28-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-56"><a href="#cb28-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-57"><a href="#cb28-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Time parameters</span></span>
+<span id="cb28-58"><a href="#cb28-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>tmax <span class="op">&lt;=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-59"><a href="#cb28-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: tmax must be positive (tmax = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
+<span id="cb28-60"><a href="#cb28-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-61"><a href="#cb28-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-62"><a href="#cb28-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>p<span class="op">-&gt;</span>tsnap <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> p<span class="op">-&gt;</span>tsnap <span class="op">&gt;</span> p<span class="op">-&gt;</span>tmax<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb28-63"><a href="#cb28-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Invalid tsnap (tsnap = </span><span class="sc">%g</span><span class="st">, tmax = </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>tsnap<span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
+<span id="cb28-64"><a href="#cb28-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        valid <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb28-65"><a href="#cb28-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb28-66"><a href="#cb28-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb28-67"><a href="#cb28-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> valid<span class="op">;</span></span>
+<span id="cb28-68"><a href="#cb28-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="apply_physics_scaling">apply_physics_scaling()</h3>
+<p>Scale <code>tmax</code> by <code>sqrt(We)</code> to convert from
+convective time units to the simulation time units.</p>
+<p>Physical basis: the convective timescale is <code>tau_c = R/U</code>,
+which corresponds to <code>sqrt(We)</code> in the normalized units used
+here.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">void</span> apply_physics_scaling<span class="op">(</span><span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">double</span> tmax_input <span class="op">=</span> p<span class="op">-&gt;</span>tmax<span class="op">;</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    p<span class="op">-&gt;</span>tmax <span class="op">=</span> tmax_input <span class="op">*</span> sqrt<span class="op">(</span>p<span class="op">-&gt;</span>We<span class="op">);</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"INFO: tmax scaled: </span><span class="sc">%.4g</span><span class="st"> * sqrt(We=</span><span class="sc">%.3g</span><span class="st">) = </span><span class="sc">%.4g\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            tmax_input<span class="op">,</span> p<span class="op">-&gt;</span>We<span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="print_params">print_params()</h3>
+<p>Print a formatted parameter summary for logging and verification.</p>
+<h4 id="parameters-3">Parameters</h4>
+<ul>
+<li><code>p</code>: parameter structure</li>
+<li><code>fp</code>: file pointer for output (stderr or log file)</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">void</span> print_params<span class="op">(</span><span class="dt">const</span> <span class="kw">struct</span> SimulationParams <span class="op">*</span>p<span class="op">,</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"========================================</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Drop Impact Simulation Configuration</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"========================================</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Case Identification:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Case Number:              </span><span class="sc">%04d\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>CaseNo<span class="op">);</span></span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Physical Parameters:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Weber number (We):        </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>We<span class="op">);</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Ohnesorge (drop):         </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohd<span class="op">);</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Ohnesorge (surround):     </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>Ohs<span class="op">);</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Density ratio:            </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>rho_ratio<span class="op">);</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Reynolds (drop):          </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> sqrt<span class="op">(</span>p<span class="op">-&gt;</span>We<span class="op">)</span> <span class="op">/</span> p<span class="op">-&gt;</span>Ohd<span class="op">);</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Geometry:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Domain size (Ldomain):    </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>Ldomain<span class="op">);</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Drop position (x, y):     (</span><span class="sc">%g</span><span class="st">, </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>drop_x<span class="op">,</span> p<span class="op">-&gt;</span>drop_y<span class="op">);</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Drop radius:              </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>drop_radius<span class="op">);</span></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Impact velocity:          </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>impact_velocity<span class="op">);</span></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Numerical Settings:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Grid levels (min/max):    </span><span class="sc">%d</span><span class="st"> / </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>MINlevel<span class="op">,</span> p<span class="op">-&gt;</span>MAXlevel<span class="op">);</span></span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Initial grid level:       </span><span class="sc">%d</span><span class="st"> (2^</span><span class="sc">%d</span><span class="st"> = </span><span class="sc">%d</span><span class="st"> cells)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            p<span class="op">-&gt;</span>init_grid_level<span class="op">,</span> p<span class="op">-&gt;</span>init_grid_level<span class="op">,</span> <span class="dv">1</span> <span class="op">&lt;&lt;</span> p<span class="op">-&gt;</span>init_grid_level<span class="op">);</span></span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Error tolerances:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"    VOF (fErr):             </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>fErr<span class="op">);</span></span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"    Curvature (KErr):       </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>KErr<span class="op">);</span></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"    Velocity (VelErr):      </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>VelErr<span class="op">);</span></span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Time Control:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Maximum time (tmax):      </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>tmax<span class="op">);</span></span>
+<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Snapshot interval:        </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>tsnap<span class="op">);</span></span>
+<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Output:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-37"><a href="#cb30-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Output directory:         </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>output_dir<span class="op">);</span></span>
+<span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"  Log interval:             </span><span class="sc">%d</span><span class="st"> iterations</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> p<span class="op">-&gt;</span>log_interval<span class="op">);</span></span>
+<span id="cb30-39"><a href="#cb30-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-40"><a href="#cb30-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"========================================</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb30-42"><a href="#cb30-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fflush<span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb30-43"><a href="#cb30-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h3 id="create_output_directory">create_output_directory()</h3>
+<p>Create an output directory if it does not exist.</p>
+<h4 id="parameters-4">Parameters</h4>
+<ul>
+<li><code>dirname</code>: directory path</li>
+</ul>
+<h4 id="returns-3">Returns</h4>
+<ul>
+<li><code>0</code> on success</li>
+<li><code>-1</code> on error</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">static</span> <span class="kw">inline</span> <span class="dt">int</span> create_output_directory<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>dirname<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">struct</span> stat st <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>stat<span class="op">(</span>dirname<span class="op">,</span> <span class="op">&amp;</span>st<span class="op">)</span> <span class="op">==</span> <span class="op">-</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(</span>mkdir<span class="op">(</span>dirname<span class="op">,</span> <span class="bn">0755</span><span class="op">)</span> <span class="op">==</span> <span class="op">-</span><span class="dv">1</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"WARNING: Could not create directory '</span><span class="sc">%s</span><span class="st">': </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    dirname<span class="op">,</span> strerror<span class="op">(</span>errno<span class="op">));</span></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Created output directory: </span><span class="sc">%s\n</span><span class="st">"</span><span class="op">,</span> dirname<span class="op">);</span></span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif </span><span class="co">// PARAMS_H</span></span></code></pre></div></div>
+
             </div>
         </main>
 

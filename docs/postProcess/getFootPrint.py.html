@@ -205,7 +205,7 @@
   <meta name="description" content="Radial footprint extractor built on top of the getFootPrint Basilisk helper. The compiled helper already implements the heavy lifting (PLIC interface search)...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="cutoff_label, getfootprint, main, parse_arguments, parse_rf_line, run_helper, runtimeconfig, snapshots, snapshottask, write_series">
+  <meta name="keywords" content="cutoff_label, evaluate_cutoff_series, from, parse_arguments, parse_rf_line, process_snapshot, run_helper, snapshots, snapshottask, write_series">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -432,272 +433,253 @@ window.baseDomain = "https://comphy-lab.org/Drop-Impact";
                     </a>
                 </div>
                 
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Author: Vatsal Sanjay</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># vatsal.sanjay@comphy-lab.org</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="co"># CoMPhy Lab — Durham University</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Last updated: Nov 17, 2025</span></span></code></pre></div></div>
-                <p>Radial footprint extractor built on top of the
-                getFootPrint Basilisk helper.</p>
-                <p>The compiled helper already implements the heavy
-                lifting (PLIC interface search). This Python wrapper
-                coordinates multiple cutoff radii, loops through all
-                snapshots inside <code>caseToProcess</code>, and writes
-                sorted CSV files of <code>time,rf</code> columns. By
-                default the script evaluates five windows [1e-3, 2.5e-3,
-                5e-3, 1e-2, 5e-2] but the list can be overridden via
-                CLI.</p>
-                <p>Typical usage from the repository root:</p>
-                <div class="code-block-container"><pre><code>python3 postProcess/getFootPrint.py --caseToProcess simulationCases/1000/results</code></pre></div>
-                <p>Each cutoff produces
-                <code>rFootvsTime_&lt;cutoff&gt;.csv</code> in the case
-                directory.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> __future__ <span class="im">import</span> annotations</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> argparse</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> multiprocessing <span class="im">as</span> mp</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> os</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> subprocess <span class="im">as</span> sp</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> functools <span class="im">import</span> partial</span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> typing <span class="im">import</span> Iterable, List, Optional, Sequence, Tuple</span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>DEFAULT_CUTOFFS <span class="op">=</span> (<span class="fl">1e-3</span>, <span class="fl">2.5e-3</span>, <span class="fl">5e-3</span>, <span class="fl">1e-2</span>, <span class="fl">5e-2</span>)</span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>SNAPSHOT_SUBDIR <span class="op">=</span> <span class="st">&quot;intermediate&quot;</span></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> SnapshotTask:</span></code></pre></div></div>
-                <p>Metadata for a single restart snapshot.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>    index: <span class="bu">int</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    time: <span class="bu">float</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    path: <span class="bu">str</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RuntimeConfig:</span></code></pre></div></div>
-                <p>CLI options gathered into a single structure.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>    cpus: <span class="bu">int</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    n_snapshots: <span class="bu">int</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    tsnap: <span class="bu">float</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    case_dir: <span class="bu">str</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    binary: <span class="bu">str</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> snapshots(<span class="va">self</span>) <span class="op">-&gt;</span> List[SnapshotTask]:</span></code></pre></div></div>
-                <p>Pre-compute snapshot paths for downstream
-                multiprocessing workers.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>        tasks: List[SnapshotTask] <span class="op">=</span> []</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> idx <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.n_snapshots):</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>            time <span class="op">=</span> <span class="va">self</span>.tsnap <span class="op">*</span> idx</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>            path <span class="op">=</span> os.path.join(</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>                <span class="va">self</span>.case_dir, SNAPSHOT_SUBDIR, <span class="ss">f&quot;snapshot-</span><span class="sc">{</span>time<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            )</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            tasks.append(SnapshotTask(index<span class="op">=</span>idx, time<span class="op">=</span>time, path<span class="op">=</span>path))</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> tasks</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_arguments() <span class="op">-&gt;</span> Tuple[RuntimeConfig, Tuple[<span class="bu">float</span>, ...]]:</span></code></pre></div></div>
-                <p>Translate CLI flags into runtime configuration and
-                cutoff list.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>    parser <span class="op">=</span> argparse.ArgumentParser(</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>        description<span class="op">=</span><span class="st">&quot;Extract radial footprint (rf) vs time for multiple cutoffs.&quot;</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    parser.add_argument(</span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--CPUs&quot;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span><span class="dv">4</span>, <span class="bu">help</span><span class="op">=</span><span class="st">&quot;Number of worker processes to spawn.&quot;</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    parser.add_argument(</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--nGFS&quot;</span>,</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>,</span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>        default<span class="op">=</span><span class="dv">4000</span>,</span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">&quot;Number of snapshot files to check inside intermediate/.&quot;</span>,</span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>    parser.add_argument(</span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--tsnap&quot;</span>,</span>
-<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
-<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>        default<span class="op">=</span><span class="fl">0.01</span>,</span>
-<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">&quot;Physical time interval between snapshots.&quot;</span>,</span>
-<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>    parser.add_argument(</span>
-<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--caseToProcess&quot;</span>,</span>
-<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>,</span>
-<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>        default<span class="op">=</span><span class="st">&quot;simulationCases/1000/results&quot;</span>,</span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">&quot;Path to the simulation results folder housing intermediate/.&quot;</span>,</span>
-<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>    parser.add_argument(</span>
-<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--binary&quot;</span>,</span>
-<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>,</span>
-<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>        default<span class="op">=</span><span class="st">&quot;postProcess/getFootPrint&quot;</span>,</span>
-<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">&quot;Path to the compiled getFootPrint helper executable.&quot;</span>,</span>
-<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>    parser.add_argument(</span>
-<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a>        <span class="st">&quot;--xCutoffs&quot;</span>,</span>
-<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
-<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a>        nargs<span class="op">=</span><span class="st">&quot;*&quot;</span>,</span>
-<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a>        default<span class="op">=</span>DEFAULT_CUTOFFS,</span>
-<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>        <span class="bu">help</span><span class="op">=</span>(</span>
-<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Radial window(s) for footprint detection. &quot;</span></span>
-<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Provide one or more floats (default: 1e-3 2.5e-3 5e-3 1e-2 5e-2).&quot;</span></span>
-<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a>        ),</span>
-<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>    args <span class="op">=</span> parser.parse_args()</span>
-<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> args.CPUs <span class="op">&lt;</span> <span class="dv">1</span>:</span>
-<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>        parser.error(<span class="st">&quot;--CPUs must be &gt;= 1&quot;</span>)</span>
-<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> args.nGFS <span class="op">&lt;</span> <span class="dv">1</span>:</span>
-<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a>        parser.error(<span class="st">&quot;--nGFS must be &gt;= 1&quot;</span>)</span>
-<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> args.tsnap <span class="op">&lt;=</span> <span class="fl">0.0</span>:</span>
-<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a>        parser.error(<span class="st">&quot;--tsnap must be positive.&quot;</span>)</span>
-<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a>    case_dir <span class="op">=</span> os.path.abspath(args.caseToProcess)</span>
-<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a>    binary <span class="op">=</span> os.path.abspath(args.binary)</span>
-<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1"></a>    config <span class="op">=</span> RuntimeConfig(</span>
-<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1"></a>        cpus<span class="op">=</span>args.CPUs,</span>
-<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1"></a>        n_snapshots<span class="op">=</span>args.nGFS,</span>
-<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1"></a>        tsnap<span class="op">=</span>args.tsnap,</span>
-<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1"></a>        case_dir<span class="op">=</span>case_dir,</span>
-<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1"></a>        binary<span class="op">=</span>binary,</span>
-<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.isdir(case_dir):</span>
-<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(</span>
-<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Case directory &#39;</span><span class="sc">{</span>case_dir<span class="sc">}</span><span class="ss">&#39; not found. &quot;</span></span>
-<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1"></a>            <span class="st">&quot;Pass --caseToProcess pointing to results/.&quot;</span></span>
-<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.isfile(binary):</span>
-<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(</span>
-<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Helper binary &#39;</span><span class="sc">{</span>binary<span class="sc">}</span><span class="ss">&#39; not found. Compile getFootPrint.c first.&quot;</span></span>
-<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>    cutoffs <span class="op">=</span> <span class="bu">tuple</span>(args.xCutoffs) <span class="cf">if</span> args.xCutoffs <span class="cf">else</span> DEFAULT_CUTOFFS</span>
-<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> config, cutoffs</span>
-<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> run_helper(command: Sequence[<span class="bu">str</span>]) <span class="op">-&gt;</span> Sequence[<span class="bu">str</span>]:</span></code></pre></div></div>
-                <p>Execute helper binary and return decoded stderr
-                lines.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>    result <span class="op">=</span> sp.run(</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>        command,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>        stdout<span class="op">=</span>sp.PIPE,</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>        stderr<span class="op">=</span>sp.PIPE,</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>        check<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>        text<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> result.returncode <span class="op">!=</span> <span class="dv">0</span>:</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(</span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;Command </span><span class="sc">{</span><span class="st">&#39; &#39;</span><span class="sc">.</span>join(command)<span class="sc">}</span><span class="ss"> failed (exit </span><span class="sc">{</span>result<span class="sc">.</span>returncode<span class="sc">}</span><span class="ss">):</span><span class="ch">\n</span><span class="ss">&quot;</span></span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>            <span class="ss">f&quot;</span><span class="sc">{</span>result<span class="sc">.</span>stderr<span class="sc">}</span><span class="ss">&quot;</span></span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [line.strip() <span class="cf">for</span> line <span class="kw">in</span> result.stderr.splitlines() <span class="cf">if</span> line.strip()]</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> parse_rf_line(line: <span class="bu">str</span>) <span class="op">-&gt;</span> Tuple[<span class="bu">float</span>, <span class="bu">float</span>]:</span></code></pre></div></div>
-                <p>Split helper CSV line (‘t,ymax’) into floats.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>    chunks <span class="op">=</span> line.split(<span class="st">&quot;,&quot;</span>)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="bu">len</span>(chunks) <span class="op">!=</span> <span class="dv">2</span>:</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f&quot;Unexpected helper output: &#39;</span><span class="sc">{</span>line<span class="sc">}</span><span class="ss">&#39;&quot;</span>)</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    time_str, rf_str <span class="op">=</span> chunks</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">float</span>(time_str), <span class="bu">float</span>(rf_str)</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> process_snapshot(</span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    task: SnapshotTask,</span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>,</span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>    binary: <span class="bu">str</span>,</span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    x_cutoff: <span class="bu">float</span>,</span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> Optional[Tuple[<span class="bu">float</span>, <span class="bu">float</span>]]:</span></code></pre></div></div>
-                <p>Worker that invokes the helper for a single
-                snapshot.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.exists(task.path):</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;Skipping missing snapshot: </span><span class="sc">{</span>task<span class="sc">.</span>path<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>        lines <span class="op">=</span> run_helper(</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>            [binary, task.path, <span class="ss">f&quot;</span><span class="sc">{</span>x_cutoff<span class="sc">:.10g}</span><span class="ss">&quot;</span>]</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>        )</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span> <span class="pp">RuntimeError</span> <span class="im">as</span> err:</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(err)</span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> lines:</span>
-<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;No output from helper for </span><span class="sc">{</span>task<span class="sc">.</span>path<span class="sc">}</span><span class="ss"> @ cutoff </span><span class="sc">{</span>x_cutoff<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="va">None</span></span>
-<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1"></a>    helper_time, rf_val <span class="op">=</span> parse_rf_line(lines[<span class="op">-</span><span class="dv">1</span>])</span>
-<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(</span>
-<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1"></a>        <span class="ss">f&quot;x_cutoff=</span><span class="sc">{</span>x_cutoff<span class="sc">:.4g}</span><span class="ss"> :: t=</span><span class="sc">{</span>helper_time<span class="sc">:.6f}</span><span class="ss">, rf=</span><span class="sc">{</span>rf_val<span class="sc">:.6g}</span><span class="ss">&quot;</span>,</span>
-<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1"></a>        flush<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> helper_time, rf_val</span>
-<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> evaluate_cutoff_series(</span>
-<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1"></a>    tasks: Iterable[SnapshotTask],</span>
-<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1"></a>    config: RuntimeConfig,</span>
-<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1"></a>    cutoff: <span class="bu">float</span>,</span>
-<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> List[Tuple[<span class="bu">float</span>, <span class="bu">float</span>]]:</span></code></pre></div></div>
-                <p>Compute rf(time) pairs for every snapshot at the
-                provided cutoff.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>    worker <span class="op">=</span> partial(process_snapshot, binary<span class="op">=</span>config.binary, x_cutoff<span class="op">=</span>cutoff)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> config.cpus <span class="op">==</span> <span class="dv">1</span>:</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        rows <span class="op">=</span> [worker(task) <span class="cf">for</span> task <span class="kw">in</span> tasks]</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> mp.Pool(processes<span class="op">=</span>config.cpus) <span class="im">as</span> pool:</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>            rows <span class="op">=</span> pool.<span class="bu">map</span>(worker, tasks)</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> [row <span class="cf">for</span> row <span class="kw">in</span> rows <span class="cf">if</span> row <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>]</span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> cutoff_label(value: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span></code></pre></div></div>
-                <p>Format cutoff for filenames, keeping readable
-                scientific notation.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> value <span class="op">&lt;</span> <span class="dv">1</span>:</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="ss">f&quot;</span><span class="sc">{</span>value<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    label <span class="op">=</span> <span class="ss">f&quot;</span><span class="sc">{</span>value<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> label.rstrip(<span class="st">&quot;0&quot;</span>).rstrip(<span class="st">&quot;.&quot;</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> write_series(</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    rows: Sequence[Tuple[<span class="bu">float</span>, <span class="bu">float</span>]],</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="op">*</span>,</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    cutoff: <span class="bu">float</span>,</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>    case_dir: <span class="bu">str</span>,</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span></code></pre></div></div>
-                <p>Persist time-rf series to CSV with deterministic
-                ordering.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.DataFrame(rows, columns<span class="op">=</span>[<span class="st">&quot;time&quot;</span>, <span class="st">&quot;rf&quot;</span>])</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    df.sort_values(<span class="st">&quot;time&quot;</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    filename <span class="op">=</span> <span class="ss">f&quot;rFootvsTime_</span><span class="sc">{</span>cutoff_label(cutoff)<span class="sc">}</span><span class="ss">.csv&quot;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    output_path <span class="op">=</span> os.path.join(case_dir, filename)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    df.to_csv(output_path, index<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="ss">f&quot;Wrote </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss"> rows to </span><span class="sc">{</span>output_path<span class="sc">}</span><span class="ss">&quot;</span>)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> output_path</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> main() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>    config, cutoffs <span class="op">=</span> parse_arguments()</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    tasks <span class="op">=</span> config.snapshots()</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> cutoff <span class="kw">in</span> cutoffs:</span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="ch">\n</span><span class="ss">Processing cutoff r &lt;= </span><span class="sc">{</span>cutoff<span class="sc">}</span><span class="ss"> m&quot;</span>)</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>        rows <span class="op">=</span> evaluate_cutoff_series(tasks, config, cutoff)</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>        write_series(rows, cutoff<span class="op">=</span>cutoff, case_dir<span class="op">=</span>config.case_dir)</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    main()</span></code></pre></div></div>
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Author: Vatsal Sanjay</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># vatsal.sanjay@comphy-lab.org</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># CoMPhy Lab — Durham University</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Last updated: Nov 17, 2025</span></span></code></pre></div></div>
+<p>Radial footprint extractor built on top of the getFootPrint Basilisk
+helper.</p>
+<p>The compiled helper already implements the heavy lifting (PLIC
+interface search). This Python wrapper coordinates multiple cutoff
+radii, loops through all snapshots inside <code>caseToProcess</code>,
+and writes sorted CSV files of <code>time,rf</code> columns. By default
+the script evaluates five windows [1e-3, 2.5e-3, 5e-3, 1e-2, 5e-2] but
+the list can be overridden via CLI.</p>
+<p>Typical usage from the repository root:</p>
+<div class="code-block-container"><pre><code>python3 postProcess/getFootPrint.py --caseToProcess simulationCases/1000/results</code></pre></div>
+<p>Each cutoff produces <code>rFootvsTime_&lt;cutoff&gt;.csv</code> in
+the case directory.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> __future__ <span class="im">import</span> annotations</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> argparse</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> multiprocessing <span class="im">as</span> mp</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> os</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> subprocess <span class="im">as</span> sp</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> dataclasses <span class="im">import</span> dataclass</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> functools <span class="im">import</span> partial</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">from</span> typing <span class="im">import</span> Iterable, List, Optional, Sequence, Tuple</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>DEFAULT_CUTOFFS <span class="op">=</span> (<span class="fl">1e-3</span>, <span class="fl">2.5e-3</span>, <span class="fl">5e-3</span>, <span class="fl">1e-2</span>, <span class="fl">5e-2</span>)</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>SNAPSHOT_SUBDIR <span class="op">=</span> <span class="st">"intermediate"</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">class</span> SnapshotTask:</span></code></pre></div></div>
+<p>Metadata for a single restart snapshot.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    index: <span class="bu">int</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    time: <span class="bu">float</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    path: <span class="bu">str</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="at">@dataclass</span>(frozen<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">class</span> RuntimeConfig:</span></code></pre></div></div>
+<p>CLI options gathered into a single structure.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    cpus: <span class="bu">int</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    n_snapshots: <span class="bu">int</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tsnap: <span class="bu">float</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    case_dir: <span class="bu">str</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    binary: <span class="bu">str</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="kw">def</span> snapshots(<span class="va">self</span>) <span class="op">-&gt;</span> List[SnapshotTask]:</span></code></pre></div></div>
+<p>Pre-compute snapshot paths for downstream multiprocessing
+workers.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        tasks: List[SnapshotTask] <span class="op">=</span> []</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">for</span> idx <span class="kw">in</span> <span class="bu">range</span>(<span class="va">self</span>.n_snapshots):</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            time <span class="op">=</span> <span class="va">self</span>.tsnap <span class="op">*</span> idx</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            path <span class="op">=</span> os.path.join(</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                <span class="va">self</span>.case_dir, SNAPSHOT_SUBDIR, <span class="ss">f"snapshot-</span><span class="sc">{</span>time<span class="sc">:.4f}</span><span class="ss">"</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            )</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            tasks.append(SnapshotTask(index<span class="op">=</span>idx, time<span class="op">=</span>time, path<span class="op">=</span>path))</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> tasks</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> parse_arguments() <span class="op">-&gt;</span> Tuple[RuntimeConfig, Tuple[<span class="bu">float</span>, ...]]:</span></code></pre></div></div>
+<p>Translate CLI flags into runtime configuration and cutoff list.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser <span class="op">=</span> argparse.ArgumentParser(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        description<span class="op">=</span><span class="st">"Extract radial footprint (rf) vs time for multiple cutoffs."</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser.add_argument(</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--CPUs"</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span><span class="dv">4</span>, <span class="bu">help</span><span class="op">=</span><span class="st">"Number of worker processes to spawn."</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser.add_argument(</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--nGFS"</span>,</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>,</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span><span class="dv">4000</span>,</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"Number of snapshot files to check inside intermediate/."</span>,</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser.add_argument(</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--tsnap"</span>,</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span><span class="fl">0.01</span>,</span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"Physical time interval between snapshots."</span>,</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser.add_argument(</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--caseToProcess"</span>,</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>,</span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span><span class="st">"simulationCases/1000/results"</span>,</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"Path to the simulation results folder housing intermediate/."</span>,</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser.add_argument(</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--binary"</span>,</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>,</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span><span class="st">"postProcess/getFootPrint"</span>,</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span><span class="st">"Path to the compiled getFootPrint helper executable."</span>,</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    parser.add_argument(</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="st">"--xCutoffs"</span>,</span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>,</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        nargs<span class="op">=</span><span class="st">"*"</span>,</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        default<span class="op">=</span>DEFAULT_CUTOFFS,</span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">help</span><span class="op">=</span>(</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="st">"Radial window(s) for footprint detection. "</span></span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="st">"Provide one or more floats (default: 1e-3 2.5e-3 5e-3 1e-2 5e-2)."</span></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        ),</span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    args <span class="op">=</span> parser.parse_args()</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> args.CPUs <span class="op">&lt;</span> <span class="dv">1</span>:</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        parser.error(<span class="st">"--CPUs must be &gt;= 1"</span>)</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> args.nGFS <span class="op">&lt;</span> <span class="dv">1</span>:</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        parser.error(<span class="st">"--nGFS must be &gt;= 1"</span>)</span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> args.tsnap <span class="op">&lt;=</span> <span class="fl">0.0</span>:</span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        parser.error(<span class="st">"--tsnap must be positive."</span>)</span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    case_dir <span class="op">=</span> os.path.abspath(args.caseToProcess)</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    binary <span class="op">=</span> os.path.abspath(args.binary)</span>
+<span id="cb7-52"><a href="#cb7-52" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-53"><a href="#cb7-53" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    config <span class="op">=</span> RuntimeConfig(</span>
+<span id="cb7-54"><a href="#cb7-54" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        cpus<span class="op">=</span>args.CPUs,</span>
+<span id="cb7-55"><a href="#cb7-55" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        n_snapshots<span class="op">=</span>args.nGFS,</span>
+<span id="cb7-56"><a href="#cb7-56" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        tsnap<span class="op">=</span>args.tsnap,</span>
+<span id="cb7-57"><a href="#cb7-57" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        case_dir<span class="op">=</span>case_dir,</span>
+<span id="cb7-58"><a href="#cb7-58" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        binary<span class="op">=</span>binary,</span>
+<span id="cb7-59"><a href="#cb7-59" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb7-60"><a href="#cb7-60" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-61"><a href="#cb7-61" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.isdir(case_dir):</span>
+<span id="cb7-62"><a href="#cb7-62" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(</span>
+<span id="cb7-63"><a href="#cb7-63" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="ss">f"Case directory '</span><span class="sc">{</span>case_dir<span class="sc">}</span><span class="ss">' not found. "</span></span>
+<span id="cb7-64"><a href="#cb7-64" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="st">"Pass --caseToProcess pointing to results/."</span></span>
+<span id="cb7-65"><a href="#cb7-65" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        )</span>
+<span id="cb7-66"><a href="#cb7-66" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.isfile(binary):</span>
+<span id="cb7-67"><a href="#cb7-67" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(</span>
+<span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="ss">f"Helper binary '</span><span class="sc">{</span>binary<span class="sc">}</span><span class="ss">' not found. Compile getFootPrint.c first."</span></span>
+<span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        )</span>
+<span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    cutoffs <span class="op">=</span> <span class="bu">tuple</span>(args.xCutoffs) <span class="cf">if</span> args.xCutoffs <span class="cf">else</span> DEFAULT_CUTOFFS</span>
+<span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> config, cutoffs</span>
+<span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-75"><a href="#cb7-75" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> run_helper(command: Sequence[<span class="bu">str</span>]) <span class="op">-&gt;</span> Sequence[<span class="bu">str</span>]:</span></code></pre></div></div>
+<p>Execute helper binary and return decoded stderr lines.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    result <span class="op">=</span> sp.run(</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        command,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        stdout<span class="op">=</span>sp.PIPE,</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        stderr<span class="op">=</span>sp.PIPE,</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        check<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        text<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> result.returncode <span class="op">!=</span> <span class="dv">0</span>:</span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">RuntimeError</span>(</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="ss">f"Command </span><span class="sc">{</span><span class="st">' '</span><span class="sc">.</span>join(command)<span class="sc">}</span><span class="ss"> failed (exit </span><span class="sc">{</span>result<span class="sc">.</span>returncode<span class="sc">}</span><span class="ss">):</span><span class="ch">\n</span><span class="ss">"</span></span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="ss">f"</span><span class="sc">{</span>result<span class="sc">.</span>stderr<span class="sc">}</span><span class="ss">"</span></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        )</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> [line.strip() <span class="cf">for</span> line <span class="kw">in</span> result.stderr.splitlines() <span class="cf">if</span> line.strip()]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> parse_rf_line(line: <span class="bu">str</span>) <span class="op">-&gt;</span> Tuple[<span class="bu">float</span>, <span class="bu">float</span>]:</span></code></pre></div></div>
+<p>Split helper CSV line (‘t,ymax’) into floats.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    chunks <span class="op">=</span> line.split(<span class="st">","</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="bu">len</span>(chunks) <span class="op">!=</span> <span class="dv">2</span>:</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">raise</span> <span class="pp">ValueError</span>(<span class="ss">f"Unexpected helper output: '</span><span class="sc">{</span>line<span class="sc">}</span><span class="ss">'"</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    time_str, rf_str <span class="op">=</span> chunks</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="bu">float</span>(time_str), <span class="bu">float</span>(rf_str)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> process_snapshot(</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    task: SnapshotTask,</span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">*</span>,</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    binary: <span class="bu">str</span>,</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    x_cutoff: <span class="bu">float</span>,</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>) <span class="op">-&gt;</span> Optional[Tuple[<span class="bu">float</span>, <span class="bu">float</span>]]:</span></code></pre></div></div>
+<p>Worker that invokes the helper for a single snapshot.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> os.path.exists(task.path):</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(<span class="ss">f"Skipping missing snapshot: </span><span class="sc">{</span>task<span class="sc">.</span>path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">try</span>:</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        lines <span class="op">=</span> run_helper(</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            [binary, task.path, <span class="ss">f"</span><span class="sc">{</span>x_cutoff<span class="sc">:.10g}</span><span class="ss">"</span>]</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        )</span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">except</span> <span class="pp">RuntimeError</span> <span class="im">as</span> err:</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(err)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="kw">not</span> lines:</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(<span class="ss">f"No output from helper for </span><span class="sc">{</span>task<span class="sc">.</span>path<span class="sc">}</span><span class="ss"> @ cutoff </span><span class="sc">{</span>x_cutoff<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb10-14"><a href="#cb10-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="va">None</span></span>
+<span id="cb10-15"><a href="#cb10-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-16"><a href="#cb10-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    helper_time, rf_val <span class="op">=</span> parse_rf_line(lines[<span class="op">-</span><span class="dv">1</span>])</span>
+<span id="cb10-17"><a href="#cb10-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(</span>
+<span id="cb10-18"><a href="#cb10-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="ss">f"x_cutoff=</span><span class="sc">{</span>x_cutoff<span class="sc">:.4g}</span><span class="ss"> :: t=</span><span class="sc">{</span>helper_time<span class="sc">:.6f}</span><span class="ss">, rf=</span><span class="sc">{</span>rf_val<span class="sc">:.6g}</span><span class="ss">"</span>,</span>
+<span id="cb10-19"><a href="#cb10-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        flush<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb10-20"><a href="#cb10-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    )</span>
+<span id="cb10-21"><a href="#cb10-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> helper_time, rf_val</span>
+<span id="cb10-22"><a href="#cb10-22" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-23"><a href="#cb10-23" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb10-24"><a href="#cb10-24" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> evaluate_cutoff_series(</span>
+<span id="cb10-25"><a href="#cb10-25" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tasks: Iterable[SnapshotTask],</span>
+<span id="cb10-26"><a href="#cb10-26" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    config: RuntimeConfig,</span>
+<span id="cb10-27"><a href="#cb10-27" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    cutoff: <span class="bu">float</span>,</span>
+<span id="cb10-28"><a href="#cb10-28" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>) <span class="op">-&gt;</span> List[Tuple[<span class="bu">float</span>, <span class="bu">float</span>]]:</span></code></pre></div></div>
+<p>Compute rf(time) pairs for every snapshot at the provided cutoff.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    worker <span class="op">=</span> partial(process_snapshot, binary<span class="op">=</span>config.binary, x_cutoff<span class="op">=</span>cutoff)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> config.cpus <span class="op">==</span> <span class="dv">1</span>:</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        rows <span class="op">=</span> [worker(task) <span class="cf">for</span> task <span class="kw">in</span> tasks]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">else</span>:</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">with</span> mp.Pool(processes<span class="op">=</span>config.cpus) <span class="im">as</span> pool:</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            rows <span class="op">=</span> pool.<span class="bu">map</span>(worker, tasks)</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> [row <span class="cf">for</span> row <span class="kw">in</span> rows <span class="cf">if</span> row <span class="kw">is</span> <span class="kw">not</span> <span class="va">None</span>]</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> cutoff_label(value: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span></code></pre></div></div>
+<p>Format cutoff for filenames, keeping readable scientific
+notation.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> value <span class="op">&lt;</span> <span class="dv">1</span>:</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="ss">f"</span><span class="sc">{</span>value<span class="sc">:.4f}</span><span class="ss">"</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    label <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>value<span class="sc">:.4f}</span><span class="ss">"</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> label.rstrip(<span class="st">"0"</span>).rstrip(<span class="st">"."</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> write_series(</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rows: Sequence[Tuple[<span class="bu">float</span>, <span class="bu">float</span>]],</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">*</span>,</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    cutoff: <span class="bu">float</span>,</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    case_dir: <span class="bu">str</span>,</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>) <span class="op">-&gt;</span> <span class="bu">str</span>:</span></code></pre></div></div>
+<p>Persist time-rf series to CSV with deterministic ordering.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    df <span class="op">=</span> pd.DataFrame(rows, columns<span class="op">=</span>[<span class="st">"time"</span>, <span class="st">"rf"</span>])</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    df.sort_values(<span class="st">"time"</span>, inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    filename <span class="op">=</span> <span class="ss">f"rFootvsTime_</span><span class="sc">{</span>cutoff_label(cutoff)<span class="sc">}</span><span class="ss">.csv"</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    output_path <span class="op">=</span> os.path.join(case_dir, filename)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    df.to_csv(output_path, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="bu">print</span>(<span class="ss">f"Wrote </span><span class="sc">{</span><span class="bu">len</span>(df)<span class="sc">}</span><span class="ss"> rows to </span><span class="sc">{</span>output_path<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> output_path</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">def</span> main() <span class="op">-&gt;</span> <span class="va">None</span>:</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    config, cutoffs <span class="op">=</span> parse_arguments()</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    tasks <span class="op">=</span> config.snapshots()</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">for</span> cutoff <span class="kw">in</span> cutoffs:</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="bu">print</span>(<span class="ss">f"</span><span class="ch">\n</span><span class="ss">Processing cutoff r &lt;= </span><span class="sc">{</span>cutoff<span class="sc">}</span><span class="ss"> m"</span>)</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        rows <span class="op">=</span> evaluate_cutoff_series(tasks, config, cutoff)</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        write_series(rows, cutoff<span class="op">=</span>cutoff, case_dir<span class="op">=</span>config.case_dir)</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    main()</span></code></pre></div></div>
+
             </div>
         </main>
 

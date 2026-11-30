@@ -59,20 +59,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -82,13 +82,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -96,7 +96,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -105,36 +105,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -147,7 +147,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -156,12 +156,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -172,7 +172,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/dropImpact.c | Drop Impact Simulations</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -182,19 +182,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -255,7 +255,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -263,21 +263,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -304,11 +304,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -329,7 +329,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -420,380 +421,307 @@ window.baseDomain = "https://comphy-lab.org/Drop-Impact";
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/dropImpact.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Drop-Impact/raw/main/simulationCases/dropImpact.c" class="raw-file-button" target="_blank" rel="noopener noreferrer">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="drop-impact-on-solid-surface">Drop Impact on Solid Surface</h1>
+<p>Axisymmetric simulation of a liquid drop impacting a solid surface
+using the Volume-of-Fluid (VOF) method with adaptive mesh
+refinement.</p>
+<h2 id="physical-problem">Physical Problem</h2>
+<p>A spherical drop of radius <span class="math inline">\(R\)</span>
+impacts a solid surface with velocity <span class="math inline">\(U\)</span>. The simulation captures:</p>
+<ul>
+<li>Two-phase flow (liquid drop in surrounding gas)</li>
+<li>Surface tension effects at the liquid-gas interface</li>
+<li>Viscous dissipation in both phases</li>
+<li>Dynamic contact line motion</li>
+<li>Drop spreading and potential splashing</li>
+</ul>
+<h2 id="coordinate-system">Coordinate System</h2>
+<p>Axisymmetric cylindrical coordinates: - <span class="math inline">\(x\)</span>: radial coordinate (distance from axis
+of symmetry) - <span class="math inline">\(y\)</span>: axial coordinate
+(height above surface) - Azimuthal symmetry assumed (no <span class="math inline">\(\theta\)</span> dependence)</p>
+<h2 id="governing-equations">Governing Equations</h2>
+<p>Incompressible Navier-Stokes equations for two-phase flow:</p>
+<p><span class="math display">\[\nabla \cdot \mathbf{u} = 0\]</span></p>
+<p><span class="math display">\[\rho \left(\frac{\partial
+\mathbf{u}}{\partial t} + \mathbf{u} \cdot \nabla \mathbf{u}\right) =
+-\nabla p + \nabla \cdot (2\mu \mathbf{D}) + \sigma \kappa \mathbf{n}
+\delta_s\]</span></p>
+<p>where: - <span class="math inline">\(\mathbf{u}\)</span>: velocity
+field - <span class="math inline">\(p\)</span>: pressure - <span class="math inline">\(\rho\)</span>, <span class="math inline">\(\mu\)</span>: density and viscosity
+(phase-dependent) - <span class="math inline">\(\mathbf{D}\)</span>:
+deformation tensor - <span class="math inline">\(\sigma\)</span>:
+surface tension coefficient - <span class="math inline">\(\kappa\)</span>: interface curvature - <span class="math inline">\(\mathbf{n}\)</span>: interface normal - <span class="math inline">\(\delta_s\)</span>: interface delta function</p>
+<h2 id="dimensionless-numbers">Dimensionless Numbers</h2>
+<p>Variables are normalized by drop radius <span class="math inline">\(R\)</span>, impact velocity <span class="math inline">\(U\)</span>, liquid density <span class="math inline">\(\rho_\ell\)</span>, and surface tension <span class="math inline">\(\sigma\)</span>:</p>
+<ul>
+<li><strong>Weber number</strong>: <span class="math inline">\(We =
+\frac{\rho_\ell U^2 R}{\sigma}\)</span> (inertia vs surface
+tension)</li>
+<li><strong>Ohnesorge number</strong>: <span class="math inline">\(Oh =
+\frac{\mu}{\sqrt{\rho_\ell \sigma R}}\)</span> (viscous vs surface
+tension)</li>
+<li><strong>Reynolds number</strong>: <span class="math inline">\(Re =
+\frac{\rho_\ell U R}{\mu} = \frac{\sqrt{We}}{Oh}\)</span> (inertia vs
+viscous)</li>
+<li><strong>Bond number</strong>: <span class="math inline">\(Bo =
+\frac{\rho_\ell g R^2}{\sigma}\)</span> (gravity vs surface tension,
+often negligible)</li>
+</ul>
+<h2 id="numerical-method">Numerical Method</h2>
+<ul>
+<li><strong>Spatial discretization</strong>: Adaptive quadtree grid
+(Basilisk framework)</li>
+<li><strong>VOF method</strong>: Interface tracking using volume
+fraction field</li>
+<li><strong>Projection method</strong>: Incompressibility constraint
+enforcement</li>
+<li><strong>Adaptive refinement</strong>: Error-based mesh adaptation
+for interface and flow features</li>
+<li><strong>Time integration</strong>: CFL-limited explicit time
+stepping</li>
+</ul>
+<h2 id="usage">Usage</h2>
+<h3 id="from-parameter-file">From parameter file:</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">qcc</span> <span class="at">-I..</span>/src-local <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> dropImpact.c <span class="at">-o</span> dropImpact <span class="at">-lm</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./dropImpact</span> examples/default.params</span></code></pre></div></div>
+<h3 id="from-command-line-legacy-mode">From command line (legacy
+mode):</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./dropImpact</span> <span class="op">&lt;</span>MAXlevel<span class="op">&gt;</span> <span class="op">&lt;</span>tmax<span class="op">&gt;</span> <span class="op">&lt;</span>We<span class="op">&gt;</span> <span class="op">&lt;</span>Ohd<span class="op">&gt;</span> <span class="op">&lt;</span>Ohs<span class="op">&gt;</span> <span class="op">&lt;</span>Ldomain<span class="op">&gt;</span> <span class="pp">[</span><span class="ss">drop_x</span><span class="pp">]</span> <span class="pp">[</span><span class="ss">drop_y</span><span class="pp">]</span> <span class="pp">[</span><span class="ss">impact_vel</span><span class="pp">]</span></span></code></pre></div></div>
+<h2 id="references">References</h2>
+<ul>
+<li>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org)</li>
+<li>CoMPhy Lab, Durham University</li>
+<li>Date: 2022-02-08 (original), 2025 (refactored)</li>
+</ul>
+<h2 id="see-also">See Also</h2>
+<ul>
+<li>Basilisk: https://basilisk.fr</li>
+<li><a href="https://doi.org/10.1103/PhysRevLett.134.104003" rel="noopener noreferrer">Sanjay
+&amp; Lohse (2025)</a> - Unifying theory of scaling in drop impact</li>
+<li><a href="http://dx.doi.org/10.1146/annurev-fluid-122414-034401" rel="noopener noreferrer">Josserand
+&amp; Thoroddsen (2016)</a> - Drop impact review</li>
+<li><a href="http://dx.doi.org/10.1146/annurev.fluid.38.050304.092144" rel="noopener noreferrer">Yarin
+(2006)</a> - Drop impact dynamics</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Basilisk includes</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/axi.h" title="Link to Basilisk source for axi.h" rel="noopener noreferrer"><span class="im">"axi.h"</span></a><span class="pp">                           </span><span class="co">// Axisymmetric coordinates</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h" rel="noopener noreferrer"><span class="im">"navier-stokes/centered.h"</span></a><span class="pp">        </span><span class="co">// Centered NS solver</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define FILTERED </span><span class="dv">1</span><span class="pp">                          </span><span class="co">// Filtered interface for stability</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/two-phase.h" title="Link to Basilisk source for two-phase.h" rel="noopener noreferrer"><span class="im">"two-phase.h"</span></a><span class="pp">                     </span><span class="co">// Two-phase flow (VOF method)</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h" rel="noopener noreferrer"><span class="im">"navier-stokes/conserving.h"</span></a><span class="pp">     </span><span class="co">// Momentum conservation</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h" rel="noopener noreferrer"><span class="im">"tension.h"</span></a><span class="pp">                       </span><span class="co">// Surface tension forces</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Local modular headers</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/params.h.html" title="Link to local documentation for params.h" rel="noopener noreferrer"><span class="im">"params.h"</span></a><span class="pp">                        </span><span class="co">// Parameter management</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/geometry.h.html" title="Link to local documentation for geometry.h" rel="noopener noreferrer"><span class="im">"geometry.h"</span></a><span class="pp">                      </span><span class="co">// Geometry and initialization</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#include </span><a href="../src-local/diagnostics.h.html" title="Link to local documentation for diagnostics.h" rel="noopener noreferrer"><span class="im">"diagnostics.h"</span></a><span class="pp">                   </span><span class="co">// Statistics and output</span></span></code></pre></div></div>
+<h2 id="compile-time-constants">Compile-Time Constants</h2>
+<p>Basilisk’s event system requires compile-time constants for time
+intervals. These cannot be runtime variables from parameter files.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define TSNAP </span><span class="op">(</span><span class="fl">0.01</span><span class="op">)</span><span class="pp">                       </span><span class="co">// Snapshot interval (fixed at compile time)</span></span></code></pre></div></div>
+<h2 id="geometry-helper-macros">Geometry Helper Macros</h2>
+<p>These must be defined here for Basilisk’s qcc preprocessor to see
+them.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#ifndef drop_distance_squared</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#define drop_distance_squared</span><span class="op">(</span><span class="pp">x</span><span class="op">,</span><span class="pp"> y</span><span class="op">,</span><span class="pp"> p</span><span class="op">)</span><span class="pp"> \</span><span class="dv">117</span><span class="pp"></span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">((</span>x <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_x<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_x<span class="op">)</span> <span class="op">+</span> <span class="op">(</span>y <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_y<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>y <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_y<span class="op">))</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="pp">#endif</span></span></code></pre></div></div>
+<h2 id="global-configuration">Global Configuration</h2>
+<p>All simulation parameters are stored in a single structure for: -
+Easy parameter passing - Clear organization - Extensibility</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="kw">struct</span> SimulationParams params<span class="op">;</span></span></code></pre></div></div>
+<h2 id="boundary-conditions">Boundary Conditions</h2>
+<p>Axisymmetric flow requires special treatment at axis and appropriate
+outflow conditions:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Left boundary (axis of symmetry, x=0)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>t<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>   <span class="co">// No tangential velocity (azimuthal component)</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>f<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>     <span class="co">// No fluid crosses axis (ensures symmetry)</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Right boundary (outflow, x=Ldomain)</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>n<span class="op">[</span>right<span class="op">]</span> <span class="op">=</span> neumann<span class="op">(</span><span class="fl">0.</span><span class="op">);</span>     <span class="co">// Stress-free outflow (du/dn = 0)</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>p<span class="op">[</span>right<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>    <span class="co">// Zero reference pressure</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Top boundary (outflow, y=Ldomain)</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>u<span class="op">.</span>n<span class="op">[</span>top<span class="op">]</span> <span class="op">=</span> neumann<span class="op">(</span><span class="fl">0.</span><span class="op">);</span>       <span class="co">// Stress-free outflow</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>p<span class="op">[</span>top<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>      <span class="co">// Zero reference pressure</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Bottom boundary (y=0, solid surface)</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co">// Uses default no-slip condition from centered solver</span></span></code></pre></div></div>
+<h2 id="main-function">Main Function</h2>
+<p>Handles parameter parsing, validation, domain setup, and simulation
+launch.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span></code></pre></div></div>
+<h3 id="parameter-parsing">Parameter Parsing</h3>
+<p>Supports two modes: 1. Parameter file:
+<code>./dropImpact config.params</code> 2. Command line:
+<code>./dropImpact &lt;MAXlevel&gt; &lt;tmax&gt; &lt;We&gt; &lt;Ohd&gt; &lt;Ohs&gt; &lt;Ldomain&gt; ...</code></p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">==</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> access<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">],</span> F_OK<span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Parameter file mode</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(</span>parse_params_from_file<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>params<span class="op">)</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Failed to parse parameter file</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Command line mode (legacy compatibility)</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">if</span> <span class="op">(</span>parse_params_from_cli<span class="op">(</span>argc<span class="op">,</span> <span class="op">(</span><span class="dt">char</span><span class="op">**)</span>argv<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">)</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// Print usage and exit</span></span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Usage:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"  </span><span class="sc">%s</span><span class="st"> &lt;params_file&gt;</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"  </span><span class="sc">%s</span><span class="st"> &lt;MAXlevel&gt; &lt;tmax&gt; &lt;We&gt; &lt;Ohd&gt; &lt;Ohs&gt; &lt;Ldomain&gt; [drop_x] [drop_y] [impact_vel]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">Parameter file format: key=value (one per line)</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"See examples/default.params for template</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span></code></pre></div></div>
+<h3 id="physics-based-parameter-scaling">Physics-Based Parameter
+Scaling</h3>
+<p>Convert tmax from convective time units to simulation time: tmax_sim
+= tmax * sqrt(We)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    apply_physics_scaling<span class="op">(&amp;</span>params<span class="op">);</span></span></code></pre></div></div>
+<h3 id="parameter-validation">Parameter Validation</h3>
+<p>Check physical constraints and consistency before starting
+simulation.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(!</span>validate_params<span class="op">(&amp;</span>params<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"ERROR: Parameter validation failed. Exiting.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span></code></pre></div></div>
+<h3 id="domain-setup">Domain Setup</h3>
+<p>Initialize computational domain with specified size and initial
+grid.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    L0 <span class="op">=</span> params<span class="op">.</span>Ldomain<span class="op">;</span>          <span class="co">// Domain size</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    X0 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span>                       <span class="co">// Origin at axis</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    Y0 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span>                       <span class="co">// Origin at surface</span></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    init_grid<span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> params<span class="op">.</span>init_grid_level<span class="op">);</span>  <span class="co">// Initial grid: 2^init_grid_level</span></span></code></pre></div></div>
+<h3 id="material-properties">Material Properties</h3>
+<p>Set phase properties from dimensionless numbers: - Phase 1 (f=1):
+Drop (liquid, typically water) - Phase 2 (f=0): Surrounding (gas,
+typically air)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rho1 <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                            <span class="co">// Drop density (normalized)</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    mu1 <span class="op">=</span> params<span class="op">.</span>Ohd <span class="op">/</span> sqrt<span class="op">(</span>params<span class="op">.</span>We<span class="op">);</span>    <span class="co">// Drop viscosity from Oh and We</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    rho2 <span class="op">=</span> params<span class="op">.</span>rho_ratio<span class="op">;</span>               <span class="co">// Gas density</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    mu2 <span class="op">=</span> params<span class="op">.</span>Ohs <span class="op">/</span> sqrt<span class="op">(</span>params<span class="op">.</span>We<span class="op">);</span>    <span class="co">// Gas viscosity</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> params<span class="op">.</span>We<span class="op">;</span>             <span class="co">// Surface tension from We</span></span></code></pre></div></div>
+<h3 id="output-setup">Output Setup</h3>
+<p>Create output directory and open log files. File handles remain open
+for performance (avoids repeated open/close).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    create_output_directory<span class="op">(</span>params<span class="op">.</span>output_dir<span class="op">);</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    open_log_files<span class="op">(&amp;</span>params<span class="op">);</span></span></code></pre></div></div>
+<h3 id="print-configuration">Print Configuration</h3>
+<p>Write complete parameter summary to stderr for verification.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    print_params<span class="op">(&amp;</span>params<span class="op">,</span> stderr<span class="op">);</span></span></code></pre></div></div>
+<h3 id="launch-simulation">Launch Simulation</h3>
+<p>Start time-stepping loop (controlled by Basilisk event system).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    run<span class="op">();</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="event-initialization">Event: Initialization</h2>
+<p>Sets up initial conditions: drop shape, velocity field, and refined
+mesh.</p>
+<p>Attempts to restore from restart file if available; otherwise
+initializes from scratch.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="dt">char</span> restart_path<span class="op">[</span><span class="dv">512</span><span class="op">];</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    snprintf<span class="op">(</span>restart_path<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>restart_path<span class="op">),</span> <span class="st">"</span><span class="sc">%s</span><span class="st">/restart"</span><span class="op">,</span> params<span class="op">.</span>output_dir<span class="op">);</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(!</span>restore<span class="op">(</span>file <span class="op">=</span> restart_path<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="co">// No restart file found - initialize from scratch</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">Initializing simulation from initial conditions...</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span></code></pre></div></div>
+<h3 id="grid-refinement">Grid Refinement</h3>
+<p>Refine grid around drop for accurate interface resolution. Uses 5%
+margin beyond drop radius.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">const</span> <span class="dt">double</span> refine_margin <span class="op">=</span> <span class="fl">1.05</span><span class="op">;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="dt">const</span> <span class="dt">double</span> refine_r_sq <span class="op">=</span> refine_margin <span class="op">*</span> refine_margin <span class="op">*</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                                   params<span class="op">.</span>drop_radius <span class="op">*</span> params<span class="op">.</span>drop_radius<span class="op">;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        refine<span class="op">(</span>drop_distance_squared<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">)</span> <span class="op">&lt;</span> refine_r_sq <span class="op">&amp;&amp;</span></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>               level <span class="op">&lt;</span> params<span class="op">.</span>MAXlevel<span class="op">);</span></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Initial grid refinement complete (MAXlevel = </span><span class="sc">%d</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> params<span class="op">.</span>MAXlevel<span class="op">);</span></span></code></pre></div></div>
+<h3 id="drop-initialization">Drop Initialization</h3>
+<p>Initialize VOF field and velocity field.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fraction<span class="op">(</span>f<span class="op">,</span> params<span class="op">.</span>drop_radius <span class="op">*</span> params<span class="op">.</span>drop_radius <span class="op">-</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                    drop_distance_squared<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">));</span></span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            u<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> params<span class="op">.</span>impact_velocity <span class="op">*</span> f<span class="op">[];</span></span>
+<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>            u<span class="op">.</span>y<span class="op">[]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
+<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        <span class="op">}</span></span>
+<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Initial drop setup complete:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"  Drop center: (</span><span class="sc">%g</span><span class="st">, </span><span class="sc">%g</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> params<span class="op">.</span>drop_x<span class="op">,</span> params<span class="op">.</span>drop_y<span class="op">);</span></span>
+<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"  Drop radius: </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> params<span class="op">.</span>drop_radius<span class="op">);</span></span>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"  Impact velocity: </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> params<span class="op">.</span>impact_velocity<span class="op">);</span></span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a></span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"Initialization complete.</span><span class="sc">\n\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">Simulation restored from restart file.</span><span class="sc">\n\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="event-adaptive-mesh-refinement">Event: Adaptive Mesh
+Refinement</h2>
+<p>Dynamically adapts the mesh based on interface position and flow
+features.</p>
+<p>Refinement criteria: - VOF field (interface tracking) - Curvature
+(surface tension resolution) - Velocity gradients (flow features)</p>
+<p>Un-refinement near outflow boundaries prevents unnecessary resolution
+in far-field regions.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event adapt<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span></code></pre></div></div>
+<h3 id="curvature-calculation">Curvature Calculation</h3>
+<p>Interface curvature needed for surface tension and adaptation
+criterion.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    scalar KAPPA<span class="op">[];</span></span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    curvature<span class="op">(</span>f<span class="op">,</span> KAPPA<span class="op">);</span></span></code></pre></div></div>
+<h3 id="wavelet-based-adaptation">Wavelet-based Adaptation</h3>
+<p>Adapt mesh based on multi-scale wavelet decomposition of fields.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    adapt_wavelet<span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> KAPPA<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">},</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                  <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>params<span class="op">.</span>fErr<span class="op">,</span> params<span class="op">.</span>KErr<span class="op">,</span> params<span class="op">.</span>VelErr<span class="op">,</span> params<span class="op">.</span>VelErr<span class="op">},</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                  params<span class="op">.</span>MAXlevel<span class="op">,</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>                  params<span class="op">.</span>MINlevel<span class="op">);</span></span></code></pre></div></div>
+<h3 id="outflow-region-un-refinement">Outflow Region Un-refinement</h3>
+<p>Prevent spurious refinement near outflow boundaries where solution
+should be smooth (no drop, low velocities).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    unrefine<span class="op">(</span>x <span class="op">&gt;</span> params<span class="op">.</span>outflow_x_max <span class="op">||</span></span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>             y <span class="op">&gt;</span> params<span class="op">.</span>outflow_y_max<span class="op">);</span></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="event-statistics-output">Event: Statistics Output</h2>
+<p>Calculates and logs flow statistics at regular intervals.</p>
+<p>Avoids file I/O performance penalty by: - Keeping log file open
+throughout simulation - Writing buffered output - Flushing
+periodically</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event statistics<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="co">// Write statistics at specified interval</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="cf">if</span> <span class="op">(</span>i <span class="op">%</span> params<span class="op">.</span>log_interval <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>        write_statistics<span class="op">(</span>i<span class="op">,</span> t<span class="op">,</span> dt<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">);</span></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    <span class="op">}</span></span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="event-snapshot-output">Event: Snapshot Output</h2>
+<p>Saves complete simulation state for: - Restart capability -
+Post-processing and visualization - Long-term archival</p>
+<p>Note: The time interval (TSNAP) must be a compile-time constant for
+Basilisk. The end time (params.tmax) can be a runtime variable.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event snapshots<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> TSNAP<span class="op">;</span> t <span class="op">&lt;=</span> params<span class="op">.</span>tmax<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    save_snapshot<span class="op">(</span>t<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">);</span></span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
+<h2 id="event-cleanup">Event: Cleanup</h2>
+<p>Properly close all files at simulation end.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>event cleanup<span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    close_log_files<span class="op">();</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a>    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">"</span><span class="sc">\n</span><span class="st">Simulation completed successfully.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="op">}</span></span></code></pre></div></div>
 
-                <h1 id="drop-impact-on-solid-surface">Drop Impact on
-                Solid Surface</h1>
-                <p>Axisymmetric simulation of a liquid drop impacting a
-                solid surface using the Volume-of-Fluid (VOF) method
-                with adaptive mesh refinement.</p>
-                <h2 id="physical-problem">Physical Problem</h2>
-                <p>A spherical drop of radius <span
-                class="math inline">\(R\)</span> impacts a solid surface
-                with velocity <span class="math inline">\(U\)</span>.
-                The simulation captures:</p>
-                <ul>
-                <li>Two-phase flow (liquid drop in surrounding gas)</li>
-                <li>Surface tension effects at the liquid-gas
-                interface</li>
-                <li>Viscous dissipation in both phases</li>
-                <li>Dynamic contact line motion</li>
-                <li>Drop spreading and potential splashing</li>
-                </ul>
-                <h2 id="coordinate-system">Coordinate System</h2>
-                <p>Axisymmetric cylindrical coordinates: - <span
-                class="math inline">\(x\)</span>: radial coordinate
-                (distance from axis of symmetry) - <span
-                class="math inline">\(y\)</span>: axial coordinate
-                (height above surface) - Azimuthal symmetry assumed (no
-                <span class="math inline">\(\theta\)</span>
-                dependence)</p>
-                <h2 id="governing-equations">Governing Equations</h2>
-                <p>Incompressible Navier-Stokes equations for two-phase
-                flow:</p>
-                <p><span class="math display">\[\nabla \cdot \mathbf{u}
-                = 0\]</span></p>
-                <p><span class="math display">\[\rho
-                \left(\frac{\partial \mathbf{u}}{\partial t} +
-                \mathbf{u} \cdot \nabla \mathbf{u}\right) =
-                -\nabla p + \nabla \cdot (2\mu \mathbf{D}) + \sigma
-                \kappa \mathbf{n} \delta_s\]</span></p>
-                <p>where: - <span
-                class="math inline">\(\mathbf{u}\)</span>: velocity
-                field - <span class="math inline">\(p\)</span>: pressure
-                - <span class="math inline">\(\rho\)</span>, <span
-                class="math inline">\(\mu\)</span>: density and
-                viscosity (phase-dependent) - <span
-                class="math inline">\(\mathbf{D}\)</span>: deformation
-                tensor - <span class="math inline">\(\sigma\)</span>:
-                surface tension coefficient - <span
-                class="math inline">\(\kappa\)</span>: interface
-                curvature - <span
-                class="math inline">\(\mathbf{n}\)</span>: interface
-                normal - <span class="math inline">\(\delta_s\)</span>:
-                interface delta function</p>
-                <h2 id="dimensionless-numbers">Dimensionless
-                Numbers</h2>
-                <p>Variables are normalized by drop radius <span
-                class="math inline">\(R\)</span>, impact velocity <span
-                class="math inline">\(U\)</span>, liquid density <span
-                class="math inline">\(\rho_\ell\)</span>, and surface
-                tension <span class="math inline">\(\sigma\)</span>:</p>
-                <ul>
-                <li><strong>Weber number</strong>: <span
-                class="math inline">\(We = \frac{\rho_\ell U^2
-                R}{\sigma}\)</span> (inertia vs surface tension)</li>
-                <li><strong>Ohnesorge number</strong>: <span
-                class="math inline">\(Oh = \frac{\mu}{\sqrt{\rho_\ell
-                \sigma R}}\)</span> (viscous vs surface tension)</li>
-                <li><strong>Reynolds number</strong>: <span
-                class="math inline">\(Re = \frac{\rho_\ell U R}{\mu} =
-                \frac{\sqrt{We}}{Oh}\)</span> (inertia vs viscous)</li>
-                <li><strong>Bond number</strong>: <span
-                class="math inline">\(Bo = \frac{\rho_\ell g
-                R^2}{\sigma}\)</span> (gravity vs surface tension, often
-                negligible)</li>
-                </ul>
-                <h2 id="numerical-method">Numerical Method</h2>
-                <ul>
-                <li><strong>Spatial discretization</strong>: Adaptive
-                quadtree grid (Basilisk framework)</li>
-                <li><strong>VOF method</strong>: Interface tracking
-                using volume fraction field</li>
-                <li><strong>Projection method</strong>:
-                Incompressibility constraint enforcement</li>
-                <li><strong>Adaptive refinement</strong>: Error-based
-                mesh adaptation for interface and flow features</li>
-                <li><strong>Time integration</strong>: CFL-limited
-                explicit time stepping</li>
-                </ul>
-                <h2 id="usage">Usage</h2>
-                <h3 id="from-parameter-file">From parameter file:</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">qcc</span> <span class="at">-I..</span>/src-local <span class="at">-O2</span> <span class="at">-Wall</span> <span class="at">-disable-dimensions</span> dropImpact.c <span class="at">-o</span> dropImpact <span class="at">-lm</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./dropImpact</span> examples/default.params</span></code></pre></div></div>
-                <h3 id="from-command-line-legacy-mode">From command line
-                (legacy mode):</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./dropImpact</span> <span class="op">&lt;</span>MAXlevel<span class="op">&gt;</span> <span class="op">&lt;</span>tmax<span class="op">&gt;</span> <span class="op">&lt;</span>We<span class="op">&gt;</span> <span class="op">&lt;</span>Ohd<span class="op">&gt;</span> <span class="op">&lt;</span>Ohs<span class="op">&gt;</span> <span class="op">&lt;</span>Ldomain<span class="op">&gt;</span> [drop_x] [drop_y] [impact_vel]</span></code></pre></div></div>
-                <h2 id="references">References</h2>
-                <ul>
-                <li>Vatsal Sanjay (vatsal.sanjay@comphy-lab.org)</li>
-                <li>CoMPhy Lab, Durham University</li>
-                <li>Date: 2022-02-08 (original), 2025 (refactored)</li>
-                </ul>
-                <h2 id="see-also">See Also</h2>
-                <ul>
-                <li>Basilisk: https://basilisk.fr</li>
-                <li><a
-                href="https://doi.org/10.1103/PhysRevLett.134.104003">Sanjay
-                &amp; Lohse (2025)</a> - Unifying theory of scaling in
-                drop impact</li>
-                <li><a
-                href="http://dx.doi.org/10.1146/annurev-fluid-122414-034401">Josserand
-                &amp; Thoroddsen (2016)</a> - Drop impact review</li>
-                <li><a
-                href="http://dx.doi.org/10.1146/annurev.fluid.38.050304.092144">Yarin
-                (2006)</a> - Drop impact dynamics</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Basilisk includes</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/axi.h" title="Link to Basilisk source for axi.h"><span class="im">"axi.h"</span></a><span class="pp">                           </span><span class="co">// Axisymmetric coordinates</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h"><span class="im">"navier-stokes/centered.h"</span></a><span class="pp">        </span><span class="co">// Centered NS solver</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#define FILTERED</span><span class="co">// Filtered interface for stability</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/two-phase.h" title="Link to Basilisk source for two-phase.h"><span class="im">"two-phase.h"</span></a><span class="pp">                     </span><span class="co">// Two-phase flow (VOF method)</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h"><span class="im">"navier-stokes/conserving.h"</span></a><span class="pp">     </span><span class="co">// Momentum conservation</span></span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="https://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h"><span class="im">"tension.h"</span></a><span class="pp">                       </span><span class="co">// Surface tension forces</span></span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Local modular headers</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/params.h.html" title="Link to local documentation for params.h"><span class="im">"params.h"</span></a><span class="pp">                        </span><span class="co">// Parameter management</span></span>
-<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/geometry.h.html" title="Link to local documentation for geometry.h"><span class="im">"geometry.h"</span></a><span class="pp">                      </span><span class="co">// Geometry and initialization</span></span>
-<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><a href="../src-local/diagnostics.h.html" title="Link to local documentation for diagnostics.h"><span class="im">"diagnostics.h"</span></a><span class="pp">                   </span><span class="co">// Statistics and output</span></span></code></pre></div></div>
-                <h2 id="compile-time-constants">Compile-Time
-                Constants</h2>
-                <p>Basilisk’s event system requires compile-time
-                constants for time intervals. These cannot be runtime
-                variables from parameter files.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#define TSNAP (0.01)                       </span><span class="co">// Snapshot interval (fixed at compile time)</span></span></code></pre></div></div>
-                <h2 id="geometry-helper-macros">Geometry Helper
-                Macros</h2>
-                <p>These must be defined here for Basilisk’s qcc
-                preprocessor to see them.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#ifndef drop_distance_squared</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#define drop_distance_squared(x, y, p) \</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="op">((</span>x <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_x<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>x <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_x<span class="op">)</span> <span class="op">+</span> <span class="op">(</span>y <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_y<span class="op">)</span> <span class="op">*</span> <span class="op">(</span>y <span class="op">-</span> <span class="op">(</span>p<span class="op">)-&gt;</span>drop_y<span class="op">))</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="pp">#endif</span></span></code></pre></div></div>
-                <h2 id="global-configuration">Global Configuration</h2>
-                <p>All simulation parameters are stored in a single
-                structure for: - Easy parameter passing - Clear
-                organization - Extensibility</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">struct</span> SimulationParams params<span class="op">;</span></span></code></pre></div></div>
-                <h2 id="boundary-conditions">Boundary Conditions</h2>
-                <p>Axisymmetric flow requires special treatment at axis
-                and appropriate outflow conditions:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Left boundary (axis of symmetry, x=0)</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>t<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>   <span class="co">// No tangential velocity (azimuthal component)</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>f<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>     <span class="co">// No fluid crosses axis (ensures symmetry)</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co">// Right boundary (outflow, x=Ldomain)</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>n<span class="op">[</span>right<span class="op">]</span> <span class="op">=</span> neumann<span class="op">(</span><span class="fl">0.</span><span class="op">);</span>     <span class="co">// Stress-free outflow (du/dn = 0)</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>p<span class="op">[</span>right<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>    <span class="co">// Zero reference pressure</span></span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="co">// Top boundary (outflow, y=Ldomain)</span></span>
-<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>u<span class="op">.</span>n<span class="op">[</span>top<span class="op">]</span> <span class="op">=</span> neumann<span class="op">(</span><span class="fl">0.</span><span class="op">);</span>       <span class="co">// Stress-free outflow</span></span>
-<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>p<span class="op">[</span>top<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span>      <span class="co">// Zero reference pressure</span></span>
-<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a><span class="co">// Bottom boundary (y=0, solid surface)</span></span>
-<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a><span class="co">// Uses default no-slip condition from centered solver</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Handles parameter parsing, validation, domain setup,
-                and simulation launch.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span></code></pre></div></div>
-                <h3 id="parameter-parsing">Parameter Parsing</h3>
-                <p>Supports two modes: 1. Parameter file:
-                <code>./dropImpact config.params</code> 2. Command line:
-                <code>./dropImpact &lt;MAXlevel&gt; &lt;tmax&gt; &lt;We&gt; &lt;Ohd&gt; &lt;Ohs&gt; &lt;Ldomain&gt; ...</code></p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>argc <span class="op">==</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> access<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">],</span> F_OK<span class="op">)</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Parameter file mode</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>parse_params_from_file<span class="op">(</span>argv<span class="op">[</span><span class="dv">1</span><span class="op">],</span> <span class="op">&amp;</span>params<span class="op">)</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>            fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Failed to parse parameter file</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="cf">if</span> <span class="op">(</span>argc <span class="op">&gt;=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Command line mode (legacy compatibility)</span></span>
-<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>parse_params_from_cli<span class="op">(</span>argc<span class="op">,</span> <span class="op">(</span><span class="dt">char</span><span class="op">**)</span>argv<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">)</span> <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>        <span class="co">// Print usage and exit</span></span>
-<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Usage:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;  %s &lt;params_file&gt;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;  %s &lt;MAXlevel&gt; &lt;tmax&gt; &lt;We&gt; &lt;Ohd&gt; &lt;Ohs&gt; &lt;Ldomain&gt; [drop_x] [drop_y] [impact_vel]</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> argv<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">Parameter file format: key=value (one per line)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb9-18"><a href="#cb9-18" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;See examples/default.params for template</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb9-19"><a href="#cb9-19" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb9-20"><a href="#cb9-20" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span></code></pre></div></div>
-                <h3 id="physics-based-parameter-scaling">Physics-Based
-                Parameter Scaling</h3>
-                <p>Convert tmax from convective time units to simulation
-                time: tmax_sim = tmax * sqrt(We)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>    apply_physics_scaling<span class="op">(&amp;</span>params<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="parameter-validation">Parameter Validation</h3>
-                <p>Check physical constraints and consistency before
-                starting simulation.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>validate_params<span class="op">(&amp;</span>params<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;ERROR: Parameter validation failed. Exiting.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span></code></pre></div></div>
-                <h3 id="domain-setup">Domain Setup</h3>
-                <p>Initialize computational domain with specified size
-                and initial grid.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>    L0 <span class="op">=</span> params<span class="op">.</span>Ldomain<span class="op">;</span>          <span class="co">// Domain size</span></span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    X0 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span>                       <span class="co">// Origin at axis</span></span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>    Y0 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span>                       <span class="co">// Origin at surface</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    init_grid<span class="op">(</span><span class="dv">1</span> <span class="op">&lt;&lt;</span> params<span class="op">.</span>init_grid_level<span class="op">);</span>  <span class="co">// Initial grid: 2^init_grid_level</span></span></code></pre></div></div>
-                <h3 id="material-properties">Material Properties</h3>
-                <p>Set phase properties from dimensionless numbers: -
-                Phase 1 (f=1): Drop (liquid, typically water) - Phase 2
-                (f=0): Surrounding (gas, typically air)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>    rho1 <span class="op">=</span> <span class="fl">1.0</span><span class="op">;</span>                            <span class="co">// Drop density (normalized)</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    mu1 <span class="op">=</span> params<span class="op">.</span>Ohd <span class="op">/</span> sqrt<span class="op">(</span>params<span class="op">.</span>We<span class="op">);</span>    <span class="co">// Drop viscosity from Oh and We</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    rho2 <span class="op">=</span> params<span class="op">.</span>rho_ratio<span class="op">;</span>               <span class="co">// Gas density</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    mu2 <span class="op">=</span> params<span class="op">.</span>Ohs <span class="op">/</span> sqrt<span class="op">(</span>params<span class="op">.</span>We<span class="op">);</span>    <span class="co">// Gas viscosity</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    f<span class="op">.</span>sigma <span class="op">=</span> <span class="fl">1.0</span> <span class="op">/</span> params<span class="op">.</span>We<span class="op">;</span>             <span class="co">// Surface tension from We</span></span></code></pre></div></div>
-                <h3 id="output-setup">Output Setup</h3>
-                <p>Create output directory and open log files. File
-                handles remain open for performance (avoids repeated
-                open/close).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>    create_output_directory<span class="op">(</span>params<span class="op">.</span>output_dir<span class="op">);</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>    open_log_files<span class="op">(&amp;</span>params<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="print-configuration">Print Configuration</h3>
-                <p>Write complete parameter summary to stderr for
-                verification.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>    print_params<span class="op">(&amp;</span>params<span class="op">,</span> stderr<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="launch-simulation">Launch Simulation</h3>
-                <p>Start time-stepping loop (controlled by Basilisk
-                event system).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>    run<span class="op">();</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="event-initialization">Event: Initialization</h2>
-                <p>Sets up initial conditions: drop shape, velocity
-                field, and refined mesh.</p>
-                <p>Attempts to restore from restart file if available;
-                otherwise initializes from scratch.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">char</span> restart_path<span class="op">[</span><span class="dv">512</span><span class="op">];</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>    snprintf<span class="op">(</span>restart_path<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>restart_path<span class="op">),</span> <span class="st">&quot;%s/restart&quot;</span><span class="op">,</span> params<span class="op">.</span>output_dir<span class="op">);</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(!</span>restore<span class="op">(</span>file <span class="op">=</span> restart_path<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>        <span class="co">// No restart file found - initialize from scratch</span></span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">Initializing simulation from initial conditions...</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span></code></pre></div></div>
-                <h3 id="grid-refinement">Grid Refinement</h3>
-                <p>Refine grid around drop for accurate interface
-                resolution. Uses 5% margin beyond drop radius.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>        <span class="dt">const</span> <span class="dt">double</span> refine_margin <span class="op">=</span> <span class="fl">1.05</span><span class="op">;</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>        <span class="dt">const</span> <span class="dt">double</span> refine_r_sq <span class="op">=</span> refine_margin <span class="op">*</span> refine_margin <span class="op">*</span></span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                                   params<span class="op">.</span>drop_radius <span class="op">*</span> params<span class="op">.</span>drop_radius<span class="op">;</span></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>        refine<span class="op">(</span>drop_distance_squared<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">)</span> <span class="op">&lt;</span> refine_r_sq <span class="op">&amp;&amp;</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>               level <span class="op">&lt;</span> params<span class="op">.</span>MAXlevel<span class="op">);</span></span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Initial grid refinement complete (MAXlevel = %d)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> params<span class="op">.</span>MAXlevel<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="drop-initialization">Drop Initialization</h3>
-                <p>Initialize VOF field and velocity field.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>        fraction<span class="op">(</span>f<span class="op">,</span> params<span class="op">.</span>drop_radius <span class="op">*</span> params<span class="op">.</span>drop_radius <span class="op">-</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>                    drop_distance_squared<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">));</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>        foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>            u<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> params<span class="op">.</span>impact_velocity <span class="op">*</span> f<span class="op">[];</span></span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a>            u<span class="op">.</span>y<span class="op">[]</span> <span class="op">=</span> <span class="fl">0.0</span><span class="op">;</span></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Initial drop setup complete:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;  Drop center: (%g, %g)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> params<span class="op">.</span>drop_x<span class="op">,</span> params<span class="op">.</span>drop_y<span class="op">);</span></span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;  Drop radius: %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> params<span class="op">.</span>drop_radius<span class="op">);</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;  Impact velocity: %g</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> params<span class="op">.</span>impact_velocity<span class="op">);</span></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;Initialization complete.</span><span class="sc">\n\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>        fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">Simulation restored from restart file.</span><span class="sc">\n\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="event-adaptive-mesh-refinement">Event: Adaptive
-                Mesh Refinement</h2>
-                <p>Dynamically adapts the mesh based on interface
-                position and flow features.</p>
-                <p>Refinement criteria: - VOF field (interface tracking)
-                - Curvature (surface tension resolution) - Velocity
-                gradients (flow features)</p>
-                <p>Un-refinement near outflow boundaries prevents
-                unnecessary resolution in far-field regions.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>event adapt<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span></code></pre></div></div>
-                <h3 id="curvature-calculation">Curvature
-                Calculation</h3>
-                <p>Interface curvature needed for surface tension and
-                adaptation criterion.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>    scalar KAPPA<span class="op">[];</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>    curvature<span class="op">(</span>f<span class="op">,</span> KAPPA<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="wavelet-based-adaptation">Wavelet-based
-                Adaptation</h3>
-                <p>Adapt mesh based on multi-scale wavelet decomposition
-                of fields.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>    adapt_wavelet<span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> KAPPA<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">},</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>                  <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>params<span class="op">.</span>fErr<span class="op">,</span> params<span class="op">.</span>KErr<span class="op">,</span> params<span class="op">.</span>VelErr<span class="op">,</span> params<span class="op">.</span>VelErr<span class="op">},</span></span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>                  params<span class="op">.</span>MAXlevel<span class="op">,</span></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>                  params<span class="op">.</span>MINlevel<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="outflow-region-un-refinement">Outflow Region
-                Un-refinement</h3>
-                <p>Prevent spurious refinement near outflow boundaries
-                where solution should be smooth (no drop, low
-                velocities).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>    unrefine<span class="op">(</span>x <span class="op">&gt;</span> params<span class="op">.</span>outflow_x_max <span class="op">||</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>             y <span class="op">&gt;</span> params<span class="op">.</span>outflow_y_max<span class="op">);</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="event-statistics-output">Event: Statistics
-                Output</h2>
-                <p>Calculates and logs flow statistics at regular
-                intervals.</p>
-                <p>Avoids file I/O performance penalty by: - Keeping log
-                file open throughout simulation - Writing buffered
-                output - Flushing periodically</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>event statistics<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">// Write statistics at specified interval</span></span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>i <span class="op">%</span> params<span class="op">.</span>log_interval <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>        write_statistics<span class="op">(</span>i<span class="op">,</span> t<span class="op">,</span> dt<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">);</span></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="event-snapshot-output">Event: Snapshot
-                Output</h2>
-                <p>Saves complete simulation state for: - Restart
-                capability - Post-processing and visualization -
-                Long-term archival</p>
-                <p>Note: The time interval (TSNAP) must be a
-                compile-time constant for Basilisk. The end time
-                (params.tmax) can be a runtime variable.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>event snapshots<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> TSNAP<span class="op">;</span> t <span class="op">&lt;=</span> params<span class="op">.</span>tmax<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>    save_snapshot<span class="op">(</span>t<span class="op">,</span> <span class="op">&amp;</span>params<span class="op">);</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="event-cleanup">Event: Cleanup</h2>
-                <p>Properly close all files at simulation end.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>event cleanup<span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>    close_log_files<span class="op">();</span></span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>    fprintf<span class="op">(</span>stderr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">\n</span><span class="st">Simulation completed successfully.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 

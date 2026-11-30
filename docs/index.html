@@ -337,6 +337,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>
@@ -426,278 +427,207 @@ window.baseDomain = "https://comphy-lab.org/Drop-Impact";
                                 
                                 
                 
-                <h1 id="drop-impact-simulations">Drop Impact
-                Simulations</h1>
-                <p>Computational fluid dynamics simulations for drop
-                impact studies using the Basilisk C framework.</p>
-                <h2 id="basilisk-required">Basilisk (Required)</h2>
-                <p>First-time install (or reinstall):</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13 <span class="at">--hard</span></span></code></pre></div></div>
-                <p>Subsequent runs (reuses existing
-                <code>basilisk/</code> if same ref):</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13</span></code></pre></div></div>
-                <blockquote>
-                <p><strong>Note</strong>: Replace
-                <code>v2026-01-13</code> with the <a
-                href="https://github.com/comphy-lab/basilisk-C/releases">latest
-                release tag</a>.</p>
-                </blockquote>
-                <h2 id="overview">Overview</h2>
-                <p>This repository contains axisymmetric two-phase flow
-                simulations with adaptive mesh refinement for studying
-                drop impact phenomena. The simulations use the
-                Volume-of-Fluid (VOF) method to track the interface
-                between the drop and surrounding fluid, with automatic
-                mesh refinement focused on regions of interest.</p>
-                <h2 id="key-features">Key Features</h2>
-                <ul>
-                <li><strong>Adaptive Mesh Refinement</strong>:
-                Quad/octree-based grids with automatic refinement at
-                interfaces and high-velocity regions</li>
-                <li><strong>Two-Phase Flow</strong>: Volume-of-Fluid
-                (VOF) method with surface tension modeling</li>
-                <li><strong>Axisymmetric Formulation</strong>: Efficient
-                2D simulations with cylindrical symmetry</li>
-                <li><strong>Modular Architecture</strong>: Separated
-                parameter management, geometry initialization, and
-                diagnostics</li>
-                <li><strong>HPC Ready</strong>: MPI parallel execution
-                support for large-scale simulations</li>
-                <li><strong>Case-Based Organization</strong>: Automatic
-                folder management with unique case numbers</li>
-                </ul>
-                <h2 id="quick-start">Quick Start</h2>
-                <h3 id="single-simulation">Single Simulation</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Edit parameters</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">vim</span> default.params      <span class="co"># Set CaseNo, We, Oh, etc.</span></span></code></pre></div></div>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run simulation (serial)</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span></span></code></pre></div></div>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run with MPI (4 cores)</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runSimulation.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
-                <h3 id="parameter-sweep">Parameter Sweep</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Configure sweep</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">vim</span> sweep.params        <span class="co"># Set CASE_START, CASE_END, sweep variables</span></span></code></pre></div></div>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run sweep (serial)</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runParameterSweep.sh</span></span></code></pre></div></div>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run sweep with MPI (4 cores per case)</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runParameterSweep.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
-                <h3 id="post-processing">Post-processing</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Run post-processing on one or more cases</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runPostProcess-Ncases.sh</span> 1000 1001</span></code></pre></div></div>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Show available options</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./runPostProcess-Ncases.sh</span> <span class="at">--help</span></span></code></pre></div></div>
-                <h2 id="repository-structure">Repository Structure</h2>
-                <div class="repository-structure">
-                <ul>
-                <li><strong><a href="src-local">src-local/</a></strong>
-                - Modular header files
-                <ul>
-                <li><strong><a
-                href="src-local/params.h.html">params.h</a></strong> -
-                Parameter structures and parsing</li>
-                <li><strong><a
-                href="src-local/geometry.h.html">geometry.h</a></strong>
-                - Drop geometry and initialization</li>
-                <li><strong><a
-                href="src-local/diagnostics.h.html">diagnostics.h</a></strong>
-                - Statistics and output handling</li>
-                </ul></li>
-                <li><strong><a
-                href="postProcess">postProcess/</a></strong> -
-                Post-processing tools and visualization
-                <ul>
-                <li><strong><a
-                href="postProcess/getData-generic.c.html">getData-generic.c</a></strong>
-                - Field extraction on structured grids</li>
-                <li><strong><a
-                href="postProcess/getFacet.c.html">getFacet.c</a></strong>
-                - Interface geometry extraction</li>
-                <li><strong><a
-                href="postProcess/getFootPrint.c.html">getFootPrint.c</a></strong>
-                - Footprint height analysis</li>
-                <li><strong><a
-                href="postProcess/getFootPrint.py.html">getFootPrint.py</a></strong>
-                - Multi-cutoff footprint time-series</li>
-                <li><strong><a
-                href="postProcess/plotFootPrint.py.html">plotFootPrint.py</a></strong>
-                - Publication-quality footprint plots</li>
-                <li><strong><a
-                href="postProcess/Video-generic.py.html">Video-generic.py</a></strong>
-                - Frame-by-frame visualization pipeline</li>
-                </ul></li>
-                <li><strong><a
-                href="simulationCases">simulationCases/</a></strong> -
-                Case-based simulation outputs
-                <ul>
-                <li><strong><a
-                href="simulationCases/dropImpact.c.html">dropImpact.c</a></strong>
-                - Main simulation case</li>
-                <li><strong><a
-                href="simulationCases/dropImpact_legacy.c.html">dropImpact_legacy.c</a></strong>
-                - Legacy simulation source</li>
-                <li><strong><a
-                href="simulationCases/runSnellius_legacy.sbatch.html">runSnellius_legacy.sbatch</a></strong>
-                - Legacy batch script</li>
-                </ul></li>
-                <li><strong><a
-                href="runSimulation.sh.html">runSimulation.sh</a></strong>
-                - Single case runner</li>
-                <li><strong><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></strong>
-                - Parameter sweep runner</li>
-                <li><strong><a
-                href="runPostProcess-Ncases.sh.html">runPostProcess-Ncases.sh</a></strong>
-                - Post-process multiple cases</li>
-                <li><strong><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a></strong>
-                - Hamilton batch script</li>
-                <li><strong><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></strong>
-                - Snellius batch script</li>
-                <li><strong><a
-                href="default.params.html">default.params</a></strong> -
-                Single-case configuration</li>
-                <li><strong><a
-                href="sweep.params.html">sweep.params</a></strong> -
-                Sweep configuration</li>
-                </ul>
-                </div>
-                <h2 id="key-parameters">Key Parameters</h2>
-                <ul>
-                <li><strong>Weber Number (We)</strong>: Ratio of
-                inertial to surface tension forces</li>
-                <li><strong>Ohnesorge Numbers (Ohd, Ohs)</strong>:
-                Viscous/surface tension ratios for drop and surrounding
-                phases</li>
-                <li><strong>Reynolds Number</strong>: Re = √We/Oh</li>
-                <li><strong>Maximum Refinement Level</strong>: Controls
-                mesh resolution (e.g., level 10 = 1024 cells)</li>
-                <li><strong>Domain Size</strong>: Computational domain
-                size in drop radii</li>
-                </ul>
-                <h2 id="requirements">Requirements</h2>
-                <ul>
-                <li><strong>Basilisk Framework</strong>: Install via the
-                ref-locked script above (upstream docs: <a
-                href="https://basilisk.fr">basilisk.fr</a>)</li>
-                <li><strong>MPI</strong> (optional): For parallel
-                execution
-                <ul>
-                <li>macOS: <code>brew install open-mpi</code></li>
-                <li>Linux:
-                <code>sudo apt-get install libopenmpi-dev</code></li>
-                </ul></li>
-                </ul>
-                <h2 id="references">References</h2>
-                <h3 id="key-publications">Key Publications</h3>
-                <ul>
-                <li><strong>Sanjay, V. &amp; Lohse, D.</strong> (2025).
-                <em>Unifying theory of scaling in drop impact: forces
-                and maximum spreading diameter</em>. Physical Review
-                Letters, 134(10), 104003. <a
-                href="https://doi.org/10.1103/PhysRevLett.134.104003">DOI</a>
-                <ul>
-                <li>Comprehensive scaling theory for drop impact forces
-                and maximum spreading</li>
-                </ul></li>
-                <li><strong>Josserand, C. &amp; Thoroddsen, S.
-                T.</strong> (2016). <em>Drop impact on a solid
-                surface</em>. Annual Review of Fluid Mechanics, 48,
-                365-391. <a
-                href="https://doi.org/10.1146/annurev-fluid-122414-034401">DOI</a>
-                <ul>
-                <li>Comprehensive review of drop impact phenomena</li>
-                </ul></li>
-                <li><strong>Yarin, A. L.</strong> (2006). <em>Drop
-                impact dynamics: Splashing, spreading, receding,
-                bouncing…</em>. Annual Review of Fluid Mechanics, 38,
-                159-192. <a
-                href="https://doi.org/10.1146/annurev.fluid.38.050304.092144">DOI</a>
-                <ul>
-                <li>Classical review of drop impact dynamics</li>
-                </ul></li>
-                </ul>
-                <h2 id="documentation">Documentation</h2>
-                <p>This README provides the user-facing overview and
-                usage. Additional details live in the runnable scripts
-                (<code>runSimulation.sh</code>,
-                <code>runParameterSweep.sh</code>) and in the simulation
-                source (<code>simulationCases/dropImpact.c</code>) and
-                headers in <code>src-local/</code>.</p>
-                <h2 id="license">License</h2>
-                <p>See <a href="LICENSE">LICENSE</a> file for
-                details.</p>
-                <h2 id="contributing">Contributing</h2>
-                <p>Follow the existing code style and keep changes
-                consistent with the repository’s structure and
-                scripts.</p>
-                <h2 id="contact">Contact</h2>
-                <p>For questions or collaboration inquiries, please
-                contact the <a href="https://comphy-lab.org">CoMPhy
-                Lab</a>.</p>
-                <h2 id="generated-documentation">Generated
-                Documentation</h2>
-                <h3 id="root-directory">Root Directory</h3>
-                <ul>
-                <li><a
-                href="default.params.html">default.params</a></li>
-                <li><a
-                href="runParameterSweep.sh.html">runParameterSweep.sh</a></li>
-                <li><a
-                href="runPostProcess-Ncases.sh.html">runPostProcess-Ncases.sh</a></li>
-                <li><a
-                href="runSimulation.sh.html">runSimulation.sh</a></li>
-                <li><a
-                href="runSweepHamilton.sbatch.html">runSweepHamilton.sbatch</a></li>
-                <li><a
-                href="runSweepSnellius.sbatch.html">runSweepSnellius.sbatch</a></li>
-                <li><a href="sweep.params.html">sweep.params</a></li>
-                </ul>
-                <h3 id="postprocess">postProcess</h3>
-                <ul>
-                <li><a
-                href="postProcess/Video-generic.py.html">postProcess/Video-generic.py</a></li>
-                <li><a
-                href="postProcess/getData-generic.c.html">postProcess/getData-generic.c</a></li>
-                <li><a
-                href="postProcess/getFacet.c.html">postProcess/getFacet.c</a></li>
-                <li><a
-                href="postProcess/getFootPrint.c.html">postProcess/getFootPrint.c</a></li>
-                <li><a
-                href="postProcess/getFootPrint.py.html">postProcess/getFootPrint.py</a></li>
-                <li><a
-                href="postProcess/plotFootPrint.py.html">postProcess/plotFootPrint.py</a></li>
-                </ul>
-                <h3 id="simulationcases">simulationCases</h3>
-                <ul>
-                <li><a
-                href="simulationCases/dropImpact.c.html">simulationCases/dropImpact.c</a></li>
-                <li><a
-                href="simulationCases/dropImpact_legacy.c.html">simulationCases/dropImpact_legacy.c</a></li>
-                <li><a
-                href="simulationCases/runSnellius_legacy.sbatch.html">simulationCases/runSnellius_legacy.sbatch</a></li>
-                </ul>
-                <h3 id="src-local">src-local</h3>
-                <ul>
-                <li><a
-                href="src-local/diagnostics.h.html">src-local/diagnostics.h</a></li>
-                <li><a
-                href="src-local/geometry.h.html">src-local/geometry.h</a></li>
-                <li><a
-                href="src-local/params.h.html">src-local/params.h</a></li>
-                <li><a
-                href="src-local/parse_params.sh.html">src-local/parse_params.sh</a></li>
-                </ul>
+                <h1 id="drop-impact-simulations">Drop Impact Simulations</h1>
+<p>Computational fluid dynamics simulations for drop impact studies
+using the Basilisk C framework.</p>
+<h2 id="basilisk-required">Basilisk (Required)</h2>
+<p>First-time install (or reinstall):</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13 <span class="at">--hard</span></span></code></pre></div></div>
+<p>Subsequent runs (reuses existing <code>basilisk/</code> if same
+ref):</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">curl</span> <span class="at">-sL</span> https://raw.githubusercontent.com/comphy-lab/basilisk-C/main/reset_install_basilisk-ref-locked.sh <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span>v2026-01-13</span></code></pre></div></div>
+<blockquote>
+<p><strong>Note</strong>: Replace <code>v2026-01-13</code> with the <a href="https://github.com/comphy-lab/basilisk-C/releases" rel="noopener noreferrer">latest release
+tag</a>.</p>
+</blockquote>
+<h2 id="overview">Overview</h2>
+<p>This repository contains axisymmetric two-phase flow simulations with
+adaptive mesh refinement for studying drop impact phenomena. The
+simulations use the Volume-of-Fluid (VOF) method to track the interface
+between the drop and surrounding fluid, with automatic mesh refinement
+focused on regions of interest.</p>
+<h2 id="key-features">Key Features</h2>
+<ul>
+<li><strong>Adaptive Mesh Refinement</strong>: Quad/octree-based grids
+with automatic refinement at interfaces and high-velocity regions</li>
+<li><strong>Two-Phase Flow</strong>: Volume-of-Fluid (VOF) method with
+surface tension modeling</li>
+<li><strong>Axisymmetric Formulation</strong>: Efficient 2D simulations
+with cylindrical symmetry</li>
+<li><strong>Modular Architecture</strong>: Separated parameter
+management, geometry initialization, and diagnostics</li>
+<li><strong>HPC Ready</strong>: MPI parallel execution support for
+large-scale simulations</li>
+<li><strong>Case-Based Organization</strong>: Automatic folder
+management with unique case numbers</li>
+</ul>
+<h2 id="quick-start">Quick Start</h2>
+<h3 id="single-simulation">Single Simulation</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Edit parameters</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">vim</span> default.params      <span class="co"># Set CaseNo, We, Oh, etc.</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run simulation (serial)</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run with MPI (4 cores)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runSimulation.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
+<h3 id="parameter-sweep">Parameter Sweep</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Configure sweep</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">vim</span> sweep.params        <span class="co"># Set CASE_START, CASE_END, sweep variables</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run sweep (serial)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runParameterSweep.sh</span></span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run sweep with MPI (4 cores per case)</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runParameterSweep.sh</span> <span class="at">--mpi</span></span></code></pre></div></div>
+<h3 id="post-processing">Post-processing</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Run post-processing on one or more cases</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runPostProcess-Ncases.sh</span> 1000 1001</span></code></pre></div></div>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="co"># Show available options</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1" rel="noopener noreferrer"></a><span class="ex">./runPostProcess-Ncases.sh</span> <span class="at">--help</span></span></code></pre></div></div>
+<h2 id="repository-structure">Repository Structure</h2>
+<div class="repository-structure">
+<ul>
+<li><strong><a href="src-local" rel="noopener noreferrer">src-local/</a></strong> - Modular header
+files
+<ul>
+<li><strong><a href="src-local/params.h.html" rel="noopener noreferrer">params.h</a></strong> -
+Parameter structures and parsing</li>
+<li><strong><a href="src-local/geometry.h.html" rel="noopener noreferrer">geometry.h</a></strong>
+- Drop geometry and initialization</li>
+<li><strong><a href="src-local/diagnostics.h.html" rel="noopener noreferrer">diagnostics.h</a></strong> -
+Statistics and output handling</li>
+</ul></li>
+<li><strong><a href="postProcess" rel="noopener noreferrer">postProcess/</a></strong> -
+Post-processing tools and visualization
+<ul>
+<li><strong><a href="postProcess/getData-generic.c.html" rel="noopener noreferrer">getData-generic.c</a></strong>
+- Field extraction on structured grids</li>
+<li><strong><a href="postProcess/getFacet.c.html" rel="noopener noreferrer">getFacet.c</a></strong> - Interface
+geometry extraction</li>
+<li><strong><a href="postProcess/getFootPrint.c.html" rel="noopener noreferrer">getFootPrint.c</a></strong> -
+Footprint height analysis</li>
+<li><strong><a href="postProcess/getFootPrint.py.html" rel="noopener noreferrer">getFootPrint.py</a></strong> -
+Multi-cutoff footprint time-series</li>
+<li><strong><a href="postProcess/plotFootPrint.py.html" rel="noopener noreferrer">plotFootPrint.py</a></strong> -
+Publication-quality footprint plots</li>
+<li><strong><a href="postProcess/Video-generic.py.html" rel="noopener noreferrer">Video-generic.py</a></strong> -
+Frame-by-frame visualization pipeline</li>
+</ul></li>
+<li><strong><a href="simulationCases" rel="noopener noreferrer">simulationCases/</a></strong> -
+Case-based simulation outputs
+<ul>
+<li><strong><a href="simulationCases/dropImpact.c.html" rel="noopener noreferrer">dropImpact.c</a></strong> -
+Main simulation case</li>
+<li><strong><a href="simulationCases/dropImpact_legacy.c.html" rel="noopener noreferrer">dropImpact_legacy.c</a></strong>
+- Legacy simulation source</li>
+<li><strong><a href="simulationCases/runSnellius_legacy.sbatch.html" rel="noopener noreferrer">runSnellius_legacy.sbatch</a></strong>
+- Legacy batch script</li>
+</ul></li>
+<li><strong><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></strong> - Single case
+runner</li>
+<li><strong><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></strong> -
+Parameter sweep runner</li>
+<li><strong><a href="runPostProcess-Ncases.sh.html" rel="noopener noreferrer">runPostProcess-Ncases.sh</a></strong>
+- Post-process multiple cases</li>
+<li><strong><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a></strong>
+- Hamilton batch script</li>
+<li><strong><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></strong>
+- Snellius batch script</li>
+<li><strong><a href="default.params.html" rel="noopener noreferrer">default.params</a></strong> -
+Single-case configuration</li>
+<li><strong><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></strong> -
+Sweep configuration</li>
+</ul>
+</div>
+<h2 id="key-parameters">Key Parameters</h2>
+<ul>
+<li><strong>Weber Number (We)</strong>: Ratio of inertial to surface
+tension forces</li>
+<li><strong>Ohnesorge Numbers (Ohd, Ohs)</strong>: Viscous/surface
+tension ratios for drop and surrounding phases</li>
+<li><strong>Reynolds Number</strong>: Re = √We/Oh</li>
+<li><strong>Maximum Refinement Level</strong>: Controls mesh resolution
+(e.g., level 10 = 1024 cells)</li>
+<li><strong>Domain Size</strong>: Computational domain size in drop
+radii</li>
+</ul>
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li><strong>Basilisk Framework</strong>: Install via the ref-locked
+script above (upstream docs: <a href="https://basilisk.fr" rel="noopener noreferrer">basilisk.fr</a>)</li>
+<li><strong>MPI</strong> (optional): For parallel execution
+<ul>
+<li>macOS: <code>brew install open-mpi</code></li>
+<li>Linux: <code>sudo apt-get install libopenmpi-dev</code></li>
+</ul></li>
+</ul>
+<h2 id="references">References</h2>
+<h3 id="key-publications">Key Publications</h3>
+<ul>
+<li><strong>Sanjay, V. &amp; Lohse, D.</strong> (2025). <em>Unifying
+theory of scaling in drop impact: forces and maximum spreading
+diameter</em>. Physical Review Letters, 134(10), 104003. <a href="https://doi.org/10.1103/PhysRevLett.134.104003" rel="noopener noreferrer">DOI</a>
+<ul>
+<li>Comprehensive scaling theory for drop impact forces and maximum
+spreading</li>
+</ul></li>
+<li><strong>Josserand, C. &amp; Thoroddsen, S. T.</strong> (2016).
+<em>Drop impact on a solid surface</em>. Annual Review of Fluid
+Mechanics, 48, 365-391. <a href="https://doi.org/10.1146/annurev-fluid-122414-034401" rel="noopener noreferrer">DOI</a>
+<ul>
+<li>Comprehensive review of drop impact phenomena</li>
+</ul></li>
+<li><strong>Yarin, A. L.</strong> (2006). <em>Drop impact dynamics:
+Splashing, spreading, receding, bouncing…</em>. Annual Review of Fluid
+Mechanics, 38, 159-192. <a href="https://doi.org/10.1146/annurev.fluid.38.050304.092144" rel="noopener noreferrer">DOI</a>
+<ul>
+<li>Classical review of drop impact dynamics</li>
+</ul></li>
+</ul>
+<h2 id="documentation">Documentation</h2>
+<p>This README provides the user-facing overview and usage. Additional
+details live in the runnable scripts (<code>runSimulation.sh</code>,
+<code>runParameterSweep.sh</code>) and in the simulation source
+(<code>simulationCases/dropImpact.c</code>) and headers in
+<code>src-local/</code>.</p>
+<h2 id="license">License</h2>
+<p>See <a href="LICENSE" rel="noopener noreferrer">LICENSE</a> file for details.</p>
+<h2 id="contributing">Contributing</h2>
+<p>Follow the existing code style and keep changes consistent with the
+repository’s structure and scripts.</p>
+<h2 id="contact">Contact</h2>
+<p>For questions or collaboration inquiries, please contact the <a href="https://comphy-lab.org" rel="noopener noreferrer">CoMPhy Lab</a>.</p>
+<h2 id="generated-documentation">Generated Documentation</h2>
+<h3 id="root-directory">Root Directory</h3>
+<ul>
+<li><a href="default.params.html" rel="noopener noreferrer">default.params</a></li>
+<li><a href="runParameterSweep.sh.html" rel="noopener noreferrer">runParameterSweep.sh</a></li>
+<li><a href="runPostProcess-Ncases.sh.html" rel="noopener noreferrer">runPostProcess-Ncases.sh</a></li>
+<li><a href="runSimulation.sh.html" rel="noopener noreferrer">runSimulation.sh</a></li>
+<li><a href="runSweepHamilton.sbatch.html" rel="noopener noreferrer">runSweepHamilton.sbatch</a></li>
+<li><a href="runSweepSnellius.sbatch.html" rel="noopener noreferrer">runSweepSnellius.sbatch</a></li>
+<li><a href="sweep.params.html" rel="noopener noreferrer">sweep.params</a></li>
+</ul>
+<h3 id="postprocess">postProcess</h3>
+<ul>
+<li><a href="postProcess/Video-generic.py.html" rel="noopener noreferrer">postProcess/Video-generic.py</a></li>
+<li><a href="postProcess/getData-generic.c.html" rel="noopener noreferrer">postProcess/getData-generic.c</a></li>
+<li><a href="postProcess/getFacet.c.html" rel="noopener noreferrer">postProcess/getFacet.c</a></li>
+<li><a href="postProcess/getFootPrint.c.html" rel="noopener noreferrer">postProcess/getFootPrint.c</a></li>
+<li><a href="postProcess/getFootPrint.py.html" rel="noopener noreferrer">postProcess/getFootPrint.py</a></li>
+<li><a href="postProcess/plotFootPrint.py.html" rel="noopener noreferrer">postProcess/plotFootPrint.py</a></li>
+</ul>
+<h3 id="simulationcases">simulationCases</h3>
+<ul>
+<li><a href="simulationCases/dropImpact.c.html" rel="noopener noreferrer">simulationCases/dropImpact.c</a></li>
+<li><a href="simulationCases/dropImpact_legacy.c.html" rel="noopener noreferrer">simulationCases/dropImpact_legacy.c</a></li>
+<li><a href="simulationCases/runSnellius_legacy.sbatch.html" rel="noopener noreferrer">simulationCases/runSnellius_legacy.sbatch</a></li>
+</ul>
+<h3 id="src-local">src-local</h3>
+<ul>
+<li><a href="src-local/diagnostics.h.html" rel="noopener noreferrer">src-local/diagnostics.h</a></li>
+<li><a href="src-local/geometry.h.html" rel="noopener noreferrer">src-local/geometry.h</a></li>
+<li><a href="src-local/params.h.html" rel="noopener noreferrer">src-local/params.h</a></li>
+<li><a href="src-local/parse_params.sh.html" rel="noopener noreferrer">src-local/parse_params.sh</a></li>
+</ul>
+
             </div>
         </main>
 
