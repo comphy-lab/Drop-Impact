@@ -50,6 +50,24 @@ vim default.params      # Set CaseNo, We, Oh, etc.
 
 ### Parameter Sweep
 
+The local, Hamilton and Snellius runners all read the same data-only sweep
+format. Use one `key=value` assignment per line, with optional `#` comments.
+Set `BASE_CONFIG` to a reviewed input parameter file (paths are literal and
+relative paths resolve from the working directory). Set `CASE_START` and
+`CASE_END` to four-digit case numbers and use comma-separated lists for
+`SWEEP_<parameter>` keys from `default.params`, except `CaseNo`, which is
+assigned automatically. Numeric values support decimal and scientific
+notation; integer-only mesh levels and log intervals require decimal digits.
+An `SWEEP_output_dir` entry must be a simple case-relative directory path.
+Unknown keys, duplicate keys, empty list entries and combinations outside the
+declared range are rejected. Precompute any variable substitutions outside
+the sweep file; it is not a shell script.
+
+Preview combinations with `./runParameterSweep.sh --dry-run`. For the parser
+regression checks, run `bash tests/test-sweep-config.sh`; it does not run,
+compile or submit a simulation.
+
+
 ```bash
 # Configure sweep
 vim sweep.params        # Set CASE_START, CASE_END, sweep variables
