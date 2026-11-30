@@ -114,7 +114,7 @@ while [[ $# -gt 0 ]]; do
             shift
             ;;
         --cores)
-            MPI_CORES="$2"
+            MPI_CORES="${2:-}"
             if ! [[ "$MPI_CORES" =~ ^[0-9]+$ ]] || [ "$MPI_CORES" -lt 1 ]; then
                 echo "ERROR: --cores requires a positive integer, got: $MPI_CORES" >&2
                 exit 1
@@ -156,67 +156,10 @@ echo ""
 # ============================================================
 # Parse Sweep Configuration
 # ============================================================
-# Source the sweep file to get variables
-source "$SWEEP_FILE"
-
-# Validate required variables
-if [ -z "$BASE_CONFIG" ]; then
-    echo "ERROR: BASE_CONFIG not defined in sweep file" >&2
-    exit 1
-fi
-
-if [ -z "$CASE_START" ] || [ -z "$CASE_END" ]; then
-    echo "ERROR: CASE_START and CASE_END must be defined in sweep file" >&2
-    exit 1
-fi
-
-# Validate CaseNo range
-if [ "$CASE_START" -lt 1000 ] || [ "$CASE_START" -gt 9999 ]; then
-    echo "ERROR: CASE_START must be 4-digit (1000-9999), got: $CASE_START" >&2
-    exit 1
-fi
-
-if [ "$CASE_END" -lt "$CASE_START" ] || [ "$CASE_END" -gt 9999 ]; then
-    echo "ERROR: CASE_END must be >= CASE_START and <= 9999, got: $CASE_END" >&2
-    exit 1
-fi
-
-if [ ! -f "$BASE_CONFIG" ]; then
-    echo "ERROR: Base configuration file not found: $BASE_CONFIG" >&2
-    exit 1
-fi
-
+validate_sweep_config "$SWEEP_FILE"
 echo "Base configuration: $BASE_CONFIG"
 echo "Case number range: $CASE_START to $CASE_END"
 echo ""
-
-# ============================================================
-# Extract Sweep Variables
-# ============================================================
-SWEEP_VARS=()
-SWEEP_VALUES=()
-
-# Read sweep file and extract SWEEP_* variables
-while IFS='=' read -r key value; do
-    # Skip comments and empty lines
-    [[ "$key" =~ ^[[:space:]]*# ]] && continue
-    [[ -z "$key" ]] && continue
-
-    # Match SWEEP_* variables
-    if [[ "$key" =~ ^[[:space:]]*SWEEP_([^=]+) ]]; then
-        var_name="${BASH_REMATCH[1]}"
-        # Remove inline comments and whitespace
-        value=$(echo "$value" | sed 's/#.*//' | xargs)
-
-        SWEEP_VARS+=("$var_name")
-        SWEEP_VALUES+=("$value")
-    fi
-done < "$SWEEP_FILE"
-
-if [ ${#SWEEP_VARS[@]} -eq 0 ]; then
-    echo "ERROR: No SWEEP_* variables found in $SWEEP_FILE" >&2
-    exit 1
-fi
 
 echo "Sweep variables:"
 for i in "${!SWEEP_VARS[@]}"; do
@@ -229,85 +172,18 @@ echo ""
 # ============================================================
 # Create temporary directory for generated parameter files
 TEMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/sweep.XXXXXX")
-trap "rm -rf $TEMP_DIR" EXIT
+trap 'rm -rf -- "$TEMP_DIR"' EXIT
 
 CASE_NUM=$CASE_START
 COMBINATION_COUNT=0
-
-# Recursive function to generate all combinations
-generate_combinations() {
-    local depth=$1
-    shift
-    local current_values=("$@")
-
-    if [ $depth -eq ${#SWEEP_VARS[@]} ]; then
-        # Base case: all variables assigned, create parameter file
-        local case_file="${TEMP_DIR}/case_$(printf "%04d" $CASE_NUM).params"
-
-        # Copy base config
-        cp "$BASE_CONFIG" "$case_file"
-
-        # Override CaseNo
-        if grep -q "^CaseNo=" "$case_file"; then
-            sed -i.bak "s|^CaseNo=.*|CaseNo=${CASE_NUM}|" "$case_file"
-        else
-            echo "CaseNo=${CASE_NUM}" >> "$case_file"
-        fi
-        rm -f "${case_file}.bak"
-
-        # Override with sweep values
-        for i in "${!SWEEP_VARS[@]}"; do
-            local var="${SWEEP_VARS[$i]}"
-            local val="${current_values[$i]}"
-
-            if grep -q "^${var}=" "$case_file"; then
-                sed -i.bak "s|^${var}=.*|${var}=${val}|" "$case_file"
-            else
-                echo "${var}=${val}" >> "$case_file"
-            fi
-            rm -f "${case_file}.bak"
-        done
-
-        ((COMBINATION_COUNT++))
-
-        # Print summary
-        if [ $DRY_RUN -eq 1 ] || [ $VERBOSE -eq 1 ]; then
-            echo "Case $CASE_NUM:"
-            for i in "${!SWEEP_VARS[@]}"; do
-                echo "  ${SWEEP_VARS[$i]} = ${current_values[$i]}"
-            done
-            echo ""
-        fi
-
-        ((CASE_NUM++))
-        return
-    fi
-
-    # Recursive case: iterate through values for current variable
-    local values="${SWEEP_VALUES[$depth]}"
-    IFS=',' read -ra value_array <<< "$values"
-
-    for val in "${value_array[@]}"; do
-        val=$(echo "$val" | xargs)  # Trim whitespace
-        generate_combinations $((depth + 1)) "${current_values[@]}" "$val"
-    done
-}
-
-# Start recursion
 generate_combinations 0
 
 echo "Generated $COMBINATION_COUNT parameter combinations"
 
 # Check if number of combinations matches the range
-EXPECTED_COUNT=$((CASE_END - CASE_START + 1))
 if [ $COMBINATION_COUNT -ne $EXPECTED_COUNT ]; then
     echo "WARNING: Generated $COMBINATION_COUNT combinations, but CASE_END suggests $EXPECTED_COUNT" >&2
     echo "         Consider adjusting CASE_END in sweep file" >&2
-fi
-
-if [ $COMBINATION_COUNT -gt $EXPECTED_COUNT ]; then
-    echo "ERROR: Too many combinations ($COMBINATION_COUNT) for range $CASE_START-$CASE_END" >&2
-    exit 1
 fi
 
 echo ""
